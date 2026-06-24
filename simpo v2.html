@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simpo — Michael Rojo Gomez</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+
+    /* ============================================================
+       SIMPO CASE STUDY — page-specific styles
+       Rebuilt for scannable, card-driven layout
+       ============================================================ */
+
+    /* ── Hero ── */
+    .cs-hero {
+      position: relative;
+      height: 100svh;
+      min-height: 560px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .cs-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 50%;
+      filter: brightness(0.5);
+      transform: scale(1.05);
+      transition: transform 9s ease;
+    }
+    .cs-hero-img.loaded { transform: scale(1); }
+
+    .cs-hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(242,237,230,1.0) 0%,
+        rgba(10,10,10,0.2)   55%,
+        rgba(10,10,10,0.0)   100%
+      );
+    }
+
+    .cs-hero-content {
+      position: relative;
+      width: 100%;
+      padding: 0 48px clamp(48px, 6vw, 80px);
+    }
+
+    .cs-hero-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s 0.1s, transform 0.6s 0.1s;
+    }
+
+    .cs-hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 9vw, 132px);
+      line-height: .92;
+      letter-spacing: 1px;
+      color: #f2ede6;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s 0.25s, transform 0.8s 0.25s;
+    }
+
+    .cs-hero-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(242,237,230,0.55);
+      max-width: 46ch;
+      line-height: 1.75;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.7s 0.45s, transform 0.7s 0.45s;
+    }
+
+    .cs-hero-content.visible .cs-hero-eyebrow,
+    .cs-hero-content.visible .cs-hero-title,
+    .cs-hero-content.visible .cs-hero-sub {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Case study layout ── */
+    .cs-section {
+      padding: 100px 48px;
+      border-top: 1px solid #dedad3;
+    }
+
+    .cs-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .cs-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 5vw, 68px);
+      line-height: .95;
+      letter-spacing: .5px;
+      color: #0d0d0d;
+      margin-bottom: 28px;
+    }
+    .cs-heading em { font-style: normal; color: #c9a227; }
+
+    .cs-body {
+      font-size: 15px;
+      font-weight: 300;
+      color: #555;
+      line-height: 1.8;
+      max-width: 54ch;
+    }
+    .cs-body + .cs-body { margin-top: 18px; }
+
+    /* ── Snapshot ── */
+    .cs-snapshot {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid #dedad3;
+      border-bottom: 1px solid #dedad3;
+      margin-top: 72px;
+    }
+
+    .cs-snap-item {
+      padding: 40px 32px 40px 0;
+      border-right: 1px solid #dedad3;
+    }
+    .cs-snap-item:first-child { padding-left: 0; }
+    .cs-snap-item:last-child  { border-right: none; padding-right: 0; padding-left: 32px; }
+    .cs-snap-item:not(:first-child):not(:last-child) { padding-left: 32px; }
+
+    .cs-snap-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    .cs-snap-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      color: #0d0d0d;
+      line-height: 1.45;
+    }
+
+    /* ── Callout cards (Why Simpo) ── */
+    .cs-callouts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 56px;
+    }
+
+    .cs-callout {
+      background: #fff;
+      border: 1px solid #dedad3;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cs-callout-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cs-callout-icon svg { width: 18px; height: 18px; }
+
+    .cs-callout-icon.tone-rose   { background: #f3dadd; color: #b2495a; }
+    .cs-callout-icon.tone-gold   { background: #f2e3bd; color: #ab832a; }
+    .cs-callout-icon.tone-sage   { background: #dde6da; color: #5c7a55; }
+
+    .cs-callout-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .3px;
+      color: #0d0d0d;
+    }
+
+    .cs-callout-body {
+      font-size: 13px;
+      font-weight: 300;
+      color: #777;
+      line-height: 1.65;
+    }
+
+    /* ── Three-step concept with phone placeholders ── */
+    .cs-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 56px;
+    }
+
+    .cs-step { display: flex; flex-direction: column; }
+
+    .cs-step-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .cs-step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      color: #ccc;
+      letter-spacing: 1px;
+    }
+
+    .cs-step-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .3px;
+      color: #0d0d0d;
+    }
+
+    .cs-step-body {
+      font-size: 12.5px;
+      font-weight: 300;
+      color: #777;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .cs-step-phone {
+      width: 100%;
+      aspect-ratio: 9/16;
+      background: #e4dfd8;
+      border: 1px solid #dedad3;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+    }
+    .cs-step-phone img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; border-radius: 16px;
+    }
+    .cs-step-phone-label {
+      position: relative;
+      z-index: 1;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #aaa;
+      padding: 10px 12px;
+    }
+
+    /* ── Brand identity / Visual language split ── */
+    .cs-brand-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      margin-top: 0;
+    }
+
+    .cs-subsection-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #0d0d0d;
+      margin-bottom: 10px;
+    }
+
+    .cs-subsection-tagline {
+      font-size: 13px;
+      font-weight: 500;
+      color: #c9a227;
+      margin-bottom: 16px;
+    }
+
+    /* Color palette swatches */
+    .cs-palette {
+      display: flex;
+      gap: 10px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .cs-swatch {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #dedad3;
+      flex-shrink: 0;
+    }
+
+    /* Icon set */
+    .cs-icon-row {
+      display: flex;
+      gap: 18px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cs-icon-tile {
+      width: 56px;
+      height: 56px;
+      background: #e4dfd8;
+      border: 1px solid #dedad3;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cs-icon-tile img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .cs-icon-tile.cs-logo-tile {
+      width: 140px;
+      height: 56px;
+      border-radius: 8px;
+    }
+
+    /* Visual language grid (Onboarding / Cards / Educational / Social / App Store) */
+    .cs-vl-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-top: 48px;
+    }
+
+    .cs-vl-item { display: flex; flex-direction: column; gap: 8px; }
+
+    .cs-vl-img {
+      background: #e4dfd8;
+      border: 1px solid #dedad3;
+      aspect-ratio: 3/4;
+      position: relative;
+      overflow: hidden;
+    }
+    .cs-vl-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .cs-vl-caption {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #aaa;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* ── App screens — flat single row ── */
+    .cs-screens-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      margin-top: 56px;
+    }
+
+    .cs-screen-col { display: flex; flex-direction: column; gap: 14px; }
+
+    .cs-screen {
+      background: #e4dfd8;
+      border: 1px solid #dedad3;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 9/19.5;
+    }
+    .cs-screen img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; border-radius: 14px;
+    }
+
+    .cs-screen-caption-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #0d0d0d;
+      text-align: center;
+    }
+    .cs-screen-caption-body {
+      font-size: 11px;
+      font-weight: 300;
+      color: #999;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* ── App Launch grid ── */
+    .cs-launch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 48px;
+    }
+
+    .cs-launch-item { display: flex; flex-direction: column; gap: 10px; }
+
+    .cs-launch-img {
+      background: #e4dfd8;
+      border: 1px solid #dedad3;
+      aspect-ratio: 4/3;
+      position: relative;
+      overflow: hidden;
+    }
+    .cs-launch-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .cs-launch-caption {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #aaa;
+      text-align: center;
+    }
+
+    /* ── Reflection with icon callouts ── */
+    .cs-reflection-icons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .cs-reflection-icon-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cs-reflection-icon-item .cs-callout-icon { margin-bottom: 4px; }
+
+    .cs-reflection-icon-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #0d0d0d;
+    }
+
+    .cs-reflection-icon-body {
+      font-size: 12px;
+      font-weight: 300;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .cs-two-col      { grid-template-columns: 1fr; gap: 40px; }
+      .cs-callouts     { grid-template-columns: 1fr; gap: 4px; }
+      .cs-steps        { grid-template-columns: 1fr; gap: 40px; }
+      .cs-brand-split  { grid-template-columns: 1fr; gap: 48px; }
+      .cs-vl-grid      { grid-template-columns: repeat(3, 1fr); }
+      .cs-snapshot     { grid-template-columns: repeat(2, 1fr); }
+      .cs-screens-row  { grid-template-columns: repeat(3, 1fr); }
+      .cs-launch-grid  { grid-template-columns: repeat(2, 1fr); }
+      .cs-reflection-icons { grid-template-columns: 1fr; gap: 24px; }
+    }
+
+    @media (max-width: 768px) {
+      .cs-hero-content { padding: 0 24px clamp(40px,5vw,60px); }
+      .cs-section { padding: 72px 24px; }
+      .cs-snap-item { padding: 28px 16px 28px 0; }
+      .cs-snap-item:not(:first-child):not(:last-child) { padding-left: 16px; }
+      .cs-snap-item:last-child { padding-left: 16px; }
+      .cs-vl-grid { grid-template-columns: repeat(2, 1fr); }
+      .cs-screens-row { grid-template-columns: repeat(2, 1fr); }
+      .cs-nav-footer { padding: 40px 24px 64px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="cursor"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">
+        <img src="images/logo-mrg.png" alt="MRG" />
+      </div>
+      <span class="nav-logo-text">Michael Rojo Gomez</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"   data-page="index.html">Home</a></li>
+      <li><a href="work.html"    data-page="work.html">Work</a></li>
+      <li><a href="contact.html" data-page="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="cs-hero">
+    <img
+      class="cs-hero-img"
+      src="images/cs-simpo-hero.jpg"
+      alt="Simpo app — Asian grocery discovery experience"
+      onload="this.classList.add('loaded')"
+    />
+    <div class="cs-hero-gradient"></div>
+    <div class="cs-hero-content">
+      <p class="cs-hero-eyebrow">Brand Design &amp; Product Design</p>
+      <h1 class="cs-hero-title">Simpo</h1>
+      <p class="cs-hero-sub">Making unfamiliar foods feel familiar. A digital product designed to help shoppers discover, understand, and connect with Asian cuisine.</p>
+    </div>
+  </section>
+
+  <!-- INTRO + SNAPSHOT -->
+  <section class="cs-section" style="border-top: none;">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Overview</p>
+        <h2 class="cs-heading">Bridging the gap between <em>curiosity and confidence.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">Simpo transforms the grocery experience by combining product discovery, cultural education, and visual storytelling — helping people feel confident exploring new ingredients and cuisines.</p>
+        <p class="cs-body">Walking into an Asian grocery store can be overwhelming. With hundreds of unfamiliar products and packaging, many shoppers don't know where to begin. Simpo was created to bridge that gap.</p>
+      </div>
+    </div>
+
+    <div class="cs-snapshot">
+      <div class="cs-snap-item reveal">
+        <p class="cs-snap-label">Role</p>
+        <p class="cs-snap-value">Brand Design<br>Product Design<br>UX Strategy</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="60">
+        <p class="cs-snap-label">Tools</p>
+        <p class="cs-snap-value">Figma<br>Illustrator<br>Photoshop</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="120">
+        <p class="cs-snap-label">Deliverables</p>
+        <p class="cs-snap-value">Brand Identity<br>App Design<br>Supporting Assets</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="180">
+        <p class="cs-snap-label">Timeline</p>
+        <p class="cs-snap-value">4 Weeks</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY SIMPO — callout cards -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Why Simpo?</p>
+        <h2 class="cs-heading">Discovering new foods should feel exciting — <em>not intimidating.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">Walking into an Asian grocery store can be overwhelming. With hundreds of unfamiliar products, names, and ingredients, many shoppers don't know where to begin. Simpo was created to bridge that gap.</p>
+      </div>
+    </div>
+
+    <div class="cs-callouts reveal" data-delay="80">
+      <div class="cs-callout">
+        <div class="cs-callout-icon tone-rose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+        </div>
+        <p class="cs-callout-title">Unfamiliar Products</p>
+        <p class="cs-callout-body">Hard to identify ingredients and understand what they are.</p>
+      </div>
+      <div class="cs-callout">
+        <div class="cs-callout-icon tone-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <p class="cs-callout-title">Lack of Context</p>
+        <p class="cs-callout-body">Shoppers don't always know how or when to use them.</p>
+      </div>
+      <div class="cs-callout">
+        <div class="cs-callout-icon tone-sage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <p class="cs-callout-title">Low Confidence</p>
+        <p class="cs-callout-body">Many people stick to the same foods and miss out on new experiences.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE CONCEPT — Discover / Learn / Try -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">The Concept</p>
+        <h2 class="cs-heading">From curiosity <em>to confidence.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">Simpo guides shoppers through three intuitive steps — making the journey from unfamiliar to confident feel natural, not forced.</p>
+      </div>
+    </div>
+
+    <div class="cs-steps reveal" data-delay="80">
+      <div class="cs-step">
+        <div class="cs-step-head">
+          <span class="cs-step-num">01</span>
+          <span class="cs-step-title">Discover</span>
+        </div>
+        <p class="cs-step-body">Find new ingredients through recommendations, categories, and visual exploration.</p>
+        <!-- Replace with real screenshot — see size table -->
+        <div class="cs-step-phone">
+          <img src="images/cs-simpo-step-discover.jpg" alt="Discover step screenshot" />
+          <span class="cs-step-phone-label">Screenshot</span>
+        </div>
+      </div>
+      <div class="cs-step">
+        <div class="cs-step-head">
+          <span class="cs-step-num">02</span>
+          <span class="cs-step-title">Learn</span>
+        </div>
+        <p class="cs-step-body">Understand products through cultural context, translations, recipes, and community insights.</p>
+        <!-- Replace with real screenshot -->
+        <div class="cs-step-phone">
+          <img src="images/cs-simpo-step-learn.jpg" alt="Learn step screenshot" />
+          <span class="cs-step-phone-label">Screenshot</span>
+        </div>
+      </div>
+      <div class="cs-step">
+        <div class="cs-step-head">
+          <span class="cs-step-num">03</span>
+          <span class="cs-step-title">Try</span>
+        </div>
+        <p class="cs-step-body">Save favorites, build shopping lists, and explore new meals with confidence.</p>
+        <!-- Replace with real screenshot -->
+        <div class="cs-step-phone">
+          <img src="images/cs-simpo-step-try.jpg" alt="Try step screenshot" />
+          <span class="cs-step-phone-label">Screenshot</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND IDENTITY + VISUAL LANGUAGE -->
+  <section class="cs-section">
+    <div class="cs-brand-split">
+
+      <!-- Brand Identity -->
+      <div>
+        <p class="cs-subsection-label reveal">Brand Identity</p>
+        <p class="cs-subsection-tagline reveal" data-delay="40">Creating a friendly guide for food discovery.</p>
+        <p class="cs-body reveal" data-delay="80">The Simpo identity was designed to feel approachable, playful, and welcoming. Bright colors, simple illustrations, and friendly iconography make exploring unfamiliar foods feel less overwhelming.</p>
+
+        <!-- Logo -->
+        <div class="cs-icon-row reveal" data-delay="100">
+          <!-- Replace — see size table: 280×112px -->
+          <div class="cs-icon-tile cs-logo-tile">
+            <img src="images/cs-simpo-logo.jpg" alt="Simpo logo" />
+          </div>
+        </div>
+
+        <!-- Icon set -->
+        <div class="cs-icon-row reveal" data-delay="120">
+          <!-- Replace each — see size table: 112×112px -->
+          <div class="cs-icon-tile"><img src="images/cs-simpo-icon-1.gif" alt="Icon 1" /></div>
+          <div class="cs-icon-tile"><img src="images/cs-simpo-icon-2.gif" alt="Icon 2" /></div>
+          <div class="cs-icon-tile"><img src="images/cs-simpo-icon-3.gif" alt="Icon 3" /></div>
+          <div class="cs-icon-tile"><img src="images/cs-simpo-icon-4.gif" alt="Icon 4" /></div>
+        </div>
+
+        <!-- Color palette -->
+        <div class="cs-palette reveal" data-delay="140">
+          <span class="cs-swatch" style="background:#2a9f7c;"></span>
+          <span class="cs-swatch" style="background:#dc2d6d;"></span>
+          <span class="cs-swatch" style="background:#ffcc00;"></span>
+          <span class="cs-swatch" style="background:#ddddd3;"></span>
+          <span class="cs-swatch" style="background:#070e0a;"></span>
+        </div>
+      </div>
+
+      <!-- Visual Language -->
+      <div>
+        <p class="cs-subsection-label reveal" data-delay="20">Visual Language</p>
+        <p class="cs-subsection-tagline reveal" data-delay="60">Designing a product that feels human.</p>
+        <p class="cs-body reveal" data-delay="100">Beyond the interface, Simpo needed a personality that could exist across the entire experience — onboarding illustrations, product cards, social content, app store visuals, and educational graphics.</p>
+      </div>
+    </div>
+
+    <!-- Visual language image grid -->
+    <div class="cs-vl-grid reveal" data-delay="80">
+      <div class="cs-vl-item">
+        <!-- Replace — see size table: 440×586px -->
+        <div class="cs-vl-img">
+          <img src="images/cs-simpo-vl-onboarding.jpg" alt="Onboarding illustrations" />
+        </div>
+        <p class="cs-vl-caption">Onboarding<br>Illustrations</p>
+      </div>
+      <div class="cs-vl-item">
+        <div class="cs-vl-img">
+          <img src="images/cs-simpo-vl-cards.jpg" alt="Product cards" />
+        </div>
+        <p class="cs-vl-caption">Product<br>Cards</p>
+      </div>
+      <div class="cs-vl-item">
+        <div class="cs-vl-img">
+          <img src="images/cs-simpo-vl-edu.jpg" alt="Educational graphics" />
+        </div>
+        <p class="cs-vl-caption">Educational<br>Graphics</p>
+      </div>
+      <div class="cs-vl-item">
+        <div class="cs-vl-img">
+          <img src="images/cs-simpo-vl-social.jpg" alt="Social content" />
+        </div>
+        <p class="cs-vl-caption">Social<br>Content</p>
+      </div>
+      <div class="cs-vl-item">
+        <div class="cs-vl-img">
+          <img src="images/cs-simpo-vl-appstore.jpg" alt="App store visuals" />
+        </div>
+        <p class="cs-vl-caption">App Store<br>Visuals</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE EXPERIENCE — flat single row -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">The Experience</p>
+        <h2 class="cs-heading">A guided <em>grocery journey.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">Six screens tell the full story — from arriving at the home feed to scanning an ingredient, learning its origin, finding a recipe, building a list, and locating it in-store.</p>
+      </div>
+    </div>
+
+    <div class="cs-screens-row reveal" data-delay="80">
+      <div class="cs-screen-col">
+        <!-- Replace — see size table: 360×780px -->
+        <div class="cs-screen">
+          <img src="images/cs-simpo-screen-discover.jpg" alt="Discover screen" />
+        </div>
+        <p class="cs-screen-caption-title">Discover</p>
+        <p class="cs-screen-caption-body">Explore ingredients, recipes, and trending items.</p>
+      </div>
+      <div class="cs-screen-col">
+        <div class="cs-screen">
+          <img src="images/cs-simpo-screen-scan.jpg" alt="Scan screen" />
+        </div>
+        <p class="cs-screen-caption-title">Scan</p>
+        <p class="cs-screen-caption-body">Scan barcodes to instantly identify products.</p>
+      </div>
+      <div class="cs-screen-col">
+        <div class="cs-screen">
+          <img src="images/cs-simpo-screen-ingredient.jpg" alt="Ingredient detail screen" />
+        </div>
+        <p class="cs-screen-caption-title">Learn</p>
+        <p class="cs-screen-caption-body">Dive into product details, origin, usage, and culture.</p>
+      </div>
+      <div class="cs-screen-col">
+        <div class="cs-screen">
+          <img src="images/cs-simpo-screen-recipe.jpg" alt="Recipe / community screen" />
+        </div>
+        <p class="cs-screen-caption-title">Recipes &amp; Community</p>
+        <p class="cs-screen-caption-body">See how others enjoy it and get recipe ideas.</p>
+      </div>
+      <div class="cs-screen-col">
+        <div class="cs-screen">
+          <img src="images/cs-simpo-screen-list.jpg" alt="Shopping list screen" />
+        </div>
+        <p class="cs-screen-caption-title">Shopping List</p>
+        <p class="cs-screen-caption-body">Save items and build your next grocery trip.</p>
+      </div>
+      <div class="cs-screen-col">
+        <div class="cs-screen">
+          <img src="images/cs-simpo-screen-store.jpg" alt="Store locator screen" />
+        </div>
+        <p class="cs-screen-caption-title">Stores Near You</p>
+        <p class="cs-screen-caption-body">Find nearby Asian grocery stores and markets.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP LAUNCH -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">App Launch</p>
+        <h2 class="cs-heading">Bringing Simpo into <em>the real world.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">A successful product needs more than an interface. Supporting assets were created to introduce Simpo through an app icon, app store presentation, social content, and onboarding.</p>
+      </div>
+    </div>
+
+    <div class="cs-launch-grid reveal" data-delay="80">
+      <div class="cs-launch-item">
+        <!-- Replace — see size table: 540×405px -->
+        <div class="cs-launch-img">
+          <img src="images/cs-simpo-launch-icon.jpg" alt="App icon" />
+        </div>
+        <p class="cs-launch-caption">App Icon</p>
+      </div>
+      <div class="cs-launch-item">
+        <div class="cs-launch-img">
+          <img src="images/cs-simpo-launch-appstore.jpg" alt="App store screenshots" />
+        </div>
+        <p class="cs-launch-caption">App Store Screenshots</p>
+      </div>
+      <div class="cs-launch-item">
+        <div class="cs-launch-img">
+          <img src="images/cs-simpo-launch-social.jpg" alt="Social media posts" />
+        </div>
+        <p class="cs-launch-caption">Social Media Posts</p>
+      </div>
+      <div class="cs-launch-item">
+        <div class="cs-launch-img">
+          <img src="images/cs-simpo-launch-onboarding.jpg" alt="Onboarding screens" />
+        </div>
+        <p class="cs-launch-caption">Onboarding Screens</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLECTION -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Reflection</p>
+        <h2 class="cs-heading">Designing <em>beyond the screen.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">This project taught me that digital products are not only about creating usable interfaces — they are about creating trust, clarity, and meaningful connections.</p>
+        <p class="cs-body">Simpo combines my interest in branding, storytelling, and human-centered design into one experience.</p>
+      </div>
+    </div>
+
+    <div class="cs-reflection-icons reveal" data-delay="80">
+      <div class="cs-reflection-icon-item">
+        <div class="cs-callout-icon tone-rose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <p class="cs-reflection-icon-title">Empathy</p>
+        <p class="cs-reflection-icon-body">Understand people and their needs.</p>
+      </div>
+      <div class="cs-reflection-icon-item">
+        <div class="cs-callout-icon tone-gold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg>
+        </div>
+        <p class="cs-reflection-icon-title">Clarity</p>
+        <p class="cs-reflection-icon-body">Communicate in a simple, helpful way.</p>
+      </div>
+      <div class="cs-reflection-icon-item">
+        <div class="cs-callout-icon tone-sage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+        </div>
+        <p class="cs-reflection-icon-title">Connection</p>
+        <p class="cs-reflection-icon-body">Build confidence through culture and community.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER NAV -->
+  <div class="cs-nav-footer">
+    <a class="cs-back" href="work.html">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M8 1L3 6l5 5"/>
+      </svg>
+      All Work
+    </a>
+    <div class="cs-next">
+      <p class="cs-next-label">Next Project</p>
+      <a class="cs-next-link" href="bus.html">Hydrogen Bus Campaign &nbsp;→</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Michael Rojo Gomez</p>
+    <img src="images/logo-mrg.png" alt="MRG" style="height:32px;width:32px;border-radius:50%;opacity:.35;object-fit:cover;" />
+    <a href="mailto:mikeegomez2@gmail.com">Get in touch</a>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      var heroContent = document.querySelector('.cs-hero-content');
+      if (heroContent) heroContent.classList.add('visible');
+    });
+  </script>
+</body>
+</html>

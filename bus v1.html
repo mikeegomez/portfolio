@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hydrogen Bus Campaign — Michael Rojo Gomez</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+
+    /* ============================================================
+       BUS CASE STUDY — page-specific styles
+       ============================================================ */
+
+    /* ── Hero ── */
+    .cs-hero {
+      position: relative;
+      height: 100svh;
+      min-height: 560px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .cs-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 60%;
+      filter: brightness(0.52);
+      transform: scale(1.05);
+      transition: transform 9s ease;
+    }
+    .cs-hero-img.loaded { transform: scale(1); }
+
+    .cs-hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(240,237,231,1.0) 0%,
+        rgba(10,10,10,0.25)   55%,
+        rgba(10,10,10,0.0)   100%
+      );
+    }
+
+    .cs-hero-content {
+      position: relative;
+      width: 100%;
+      padding: 0 48px clamp(48px, 6vw, 80px);
+    }
+
+    .cs-hero-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s 0.1s, transform 0.6s 0.1s;
+    }
+
+    .cs-hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(42px, 6.5vw, 96px);
+      line-height: 0.97;
+      letter-spacing: -2px;
+      color: #f0ede7;
+      max-width: 12ch;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s 0.25s, transform 0.8s 0.25s;
+    }
+
+    .cs-hero-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(240,237,231,0.6);
+      max-width: 44ch;
+      line-height: 1.75;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.7s 0.45s, transform 0.7s 0.45s;
+    }
+
+    .cs-hero-content.visible .cs-hero-eyebrow,
+    .cs-hero-content.visible .cs-hero-title,
+    .cs-hero-content.visible .cs-hero-sub {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Case study shared layout ── */
+    .cs-section {
+      padding: 100px 48px;
+      border-top: 1px solid #dedad3;
+    }
+
+    .cs-section:first-of-type { border-top: none; }
+
+    .cs-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .cs-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -1px;
+      color: #0d0d0d;
+      margin-bottom: 28px;
+    }
+
+    .cs-heading em { font-style: italic; color: #aaa; }
+
+    .cs-body {
+      font-size: 15px;
+      font-weight: 300;
+      color: #555;
+      line-height: 1.8;
+      max-width: 54ch;
+    }
+
+    .cs-body + .cs-body { margin-top: 18px; }
+
+    /* ── Snapshot ── */
+    .cs-snapshot {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid #dedad3;
+      border-bottom: 1px solid #dedad3;
+    }
+
+    .cs-snap-item {
+      padding: 40px 32px 40px 0;
+      border-right: 1px solid #dedad3;
+    }
+    .cs-snap-item:first-child { padding-left: 0; }
+    .cs-snap-item:last-child  { border-right: none; padding-right: 0; padding-left: 32px; }
+    .cs-snap-item:not(:first-child):not(:last-child) { padding-left: 32px; }
+
+    .cs-snap-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    .cs-snap-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: 15px;
+      color: #0d0d0d;
+      line-height: 1.55;
+    }
+
+    /* ── Concept pillars ── */
+    .cs-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 64px;
+    }
+
+    .cs-pillar {
+      padding: 0 48px 0 0;
+      border-right: 1px solid #dedad3;
+    }
+    .cs-pillar:last-child  { border-right: none; padding-right: 0; padding-left: 48px; }
+    .cs-pillar:nth-child(2) { padding-left: 48px; }
+
+    .cs-pillar-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 11px;
+      color: #ccc;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .cs-pillar-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #0d0d0d;
+      margin-bottom: 14px;
+    }
+
+    .cs-pillar-body {
+      font-size: 13px;
+      font-weight: 300;
+      color: #777;
+      line-height: 1.75;
+    }
+
+    /* Pillar image placeholder */
+    .cs-pillar-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #e8e4de;
+      border: 1px solid #dedad3;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cs-pillar-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cs-pillar-img-label {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #aaa;
+    }
+
+    /* ── Mockup grid ── */
+    .cs-mockup-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      margin-top: 48px;
+    }
+
+    .cs-mock {
+      background: #e0ddd7;
+      border: 1px solid #dedad3;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cs-mock img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+
+    .cs-mock-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #aaa;
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+    }
+
+    /* Grid placement */
+    .cs-mock-bus      { grid-column: 1 / 9;  aspect-ratio: 21/9; }
+    .cs-mock-banner   { grid-column: 9 / 13; aspect-ratio: 9/16; }
+    .cs-mock-backdrop { grid-column: 1 / 5;  aspect-ratio: 4/3; }
+    .cs-mock-trifold  { grid-column: 5 / 9;  aspect-ratio: 4/3; }
+    .cs-mock-giveaway { grid-column: 9 / 11; aspect-ratio: 1; }
+    .cs-mock-social   { grid-column: 11/ 13; aspect-ratio: 1; }
+
+    .cs-mock-caption {
+      margin-top: 20px;
+      font-size: 12px;
+      font-weight: 300;
+      color: #aaa;
+      font-style: italic;
+      max-width: 68ch;
+    }
+
+    /* ── Recognition ── */
+    .cs-awards {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 8px;
+    }
+
+    .cs-award {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 28px;
+      align-items: start;
+      padding: 28px 0;
+      border-bottom: 1px solid #dedad3;
+    }
+    .cs-award:first-child { border-top: 1px solid #dedad3; }
+
+    /* Logo placeholder */
+    .cs-award-logo {
+      width: 80px;
+      height: 80px;
+      background: #e8e4de;
+      border: 1px solid #dedad3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .cs-award-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+    }
+
+    .cs-award-logo-placeholder {
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #bbb;
+      text-align: center;
+    }
+
+    .cs-award-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .cs-award-org {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      letter-spacing: -0.3px;
+      color: #0d0d0d;
+    }
+
+    .cs-award-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cs-award-field {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .cs-award-field-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #bbb;
+      width: 64px;
+      flex-shrink: 0;
+    }
+
+    .cs-award-field-value {
+      font-size: 13px;
+      font-weight: 300;
+      color: #555;
+    }
+
+    /* ── Case footer nav ── */
+    .cs-nav-footer {
+      padding: 56px 48px 80px;
+      border-top: 1px solid #dedad3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .cs-back {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #0d0d0d;
+      border-bottom: 1.5px solid #0d0d0d;
+      padding-bottom: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.2s, gap 0.2s;
+    }
+    .cs-back:hover { opacity: 0.45; gap: 4px; }
+
+    .cs-back svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+    .cs-next {
+      text-align: right;
+    }
+    .cs-next-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+    .cs-next-link {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      letter-spacing: -0.3px;
+      color: #0d0d0d;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: gap 0.2s, opacity 0.2s;
+    }
+    .cs-next-link:hover { gap: 20px; opacity: 0.55; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .cs-two-col    { grid-template-columns: 1fr; gap: 40px; }
+      .cs-pillars    { grid-template-columns: 1fr; gap: 48px; }
+      .cs-snapshot   { grid-template-columns: repeat(2, 1fr); }
+      .cs-pillar     { border-right: none; border-bottom: 1px solid #dedad3; padding: 0 0 48px; }
+      .cs-pillar:last-child { border-bottom: none; padding-left: 0; }
+      .cs-pillar:nth-child(2) { padding-left: 0; }
+    }
+
+    @media (max-width: 768px) {
+      .cs-hero-content { padding: 0 24px clamp(40px,5vw,60px); }
+      .cs-section { padding: 72px 24px; }
+      .cs-snapshot { grid-template-columns: 1fr 1fr; }
+      .cs-snap-item { padding: 28px 16px 28px 0; }
+      .cs-snap-item:not(:first-child):not(:last-child) { padding-left: 16px; }
+      .cs-snap-item:last-child { padding-left: 16px; }
+
+      .cs-mockup-grid { grid-template-columns: 1fr 1fr; }
+      .cs-mock-bus      { grid-column: 1 / 3; aspect-ratio: 16/9; }
+      .cs-mock-banner   { grid-column: 1 / 2; aspect-ratio: 4/3; }
+      .cs-mock-backdrop { grid-column: 2 / 3; aspect-ratio: 4/3; }
+      .cs-mock-trifold  { grid-column: 1 / 2; aspect-ratio: 4/3; }
+      .cs-mock-giveaway { grid-column: 2 / 3; aspect-ratio: 1; }
+      .cs-mock-social   { grid-column: 1 / 2; aspect-ratio: 1; }
+
+      .cs-award { grid-template-columns: 60px 1fr; gap: 18px; }
+      .cs-award-logo { width: 60px; height: 60px; }
+
+      .cs-nav-footer { padding: 40px 24px 64px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cs-hero-img { transition: none; }
+      .cs-hero-eyebrow, .cs-hero-title, .cs-hero-sub { transition: none; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="cursor"></div>
+
+  <!-- NAV — matches site exactly -->
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">
+        <img src="images/logo-mrg.png" alt="MRG" />
+      </div>
+      <span class="nav-logo-text">Michael Rojo Gomez</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"   data-page="index.html">Home</a></li>
+      <li><a href="work.html"    data-page="work.html">Work</a></li>
+      <li><a href="contact.html" data-page="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="cs-hero">
+    <!-- Replace src with your bus photo, e.g. assets/bus-hero.jpg -->
+    <img
+      class="cs-hero-img"
+      src="images/cs-bus-hero.jpg"
+      alt="RTD Hydrogen Fuel Cell Bus wrap design"
+      onload="this.classList.add('loaded')"
+    />
+    <div class="cs-hero-gradient"></div>
+    <div class="cs-hero-content">
+      <p class="cs-hero-eyebrow">Brand Design &amp; Campaign</p>
+      <h1 class="cs-hero-title">Hydrogen Bus Campaign</h1>
+      <p class="cs-hero-sub">A moving identity for the future of clean transportation.</p>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="cs-section" style="border-top: none;">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Overview</p>
+        <h2 class="cs-heading">Turning a transit vehicle into a <em>moving symbol.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">RTD introduced its first hydrogen fuel cell bus as a major step toward a cleaner future. I created a bold visual identity that transformed a transit vehicle into a moving symbol of innovation, sustainability, and community progress.</p>
+      </div>
+    </div>
+
+    <!-- Snapshot -->
+    <div class="cs-snapshot" style="margin-top: 72px;">
+      <div class="cs-snap-item reveal">
+        <p class="cs-snap-label">Role</p>
+        <p class="cs-snap-value">Brand Design<br>Art Direction<br>Campaign Design</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="60">
+        <p class="cs-snap-label">Tools</p>
+        <p class="cs-snap-value">Illustrator<br>Photoshop<br>InDesign</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="120">
+        <p class="cs-snap-label">Deliverables</p>
+        <p class="cs-snap-value">Bus Wrap<br>Event Branding<br>Print &amp; Digital</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="180">
+        <p class="cs-snap-label">Timeline</p>
+        <p class="cs-snap-value">2 Weeks</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHALLENGE -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">The Challenge</p>
+        <h2 class="cs-heading">How do you make a 40-foot bus <em>tell a story?</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">RTD needed more than a vehicle wrap. The hydrogen bus represented a major investment in cleaner transportation, so the design needed to communicate innovation while still feeling connected to the community it serves.</p>
+        <p class="cs-body" style="margin-top:18px;">Because the bus would travel throughout Stockton and San Joaquin County, the design had to work from a distance and create impact while moving — readable at 40 mph, from a block away.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section class="cs-section">
+    <p class="section-label reveal">The Concept</p>
+    <h2 class="cs-heading reveal" style="max-width: 22ch; margin-bottom: 64px;">I wanted the design to feel like movement — clean, energetic, <em>forward-looking.</em></h2>
+
+    <div class="cs-pillars">
+
+      <div class="cs-pillar reveal">
+        <!-- Replace src with your inspiration image -->
+        <div class="cs-pillar-img">
+          <img src="images/cs-bus-inspo-1.jpg" alt="Gradient inspiration — RTD to hydrogen blues" />
+          <span class="cs-pillar-img-label">Image placeholder</span>
+        </div>
+        <p class="cs-pillar-num">01</p>
+        <p class="cs-pillar-title">A Transition Toward the Future</p>
+        <p class="cs-pillar-body">The gradient moves from RTD's familiar brand colors into hydrogen-inspired blues and clean whites, representing the shift toward next-generation transportation.</p>
+      </div>
+
+      <div class="cs-pillar reveal" data-delay="100">
+        <!-- Replace src with your inspiration image -->
+        <div class="cs-pillar-img">
+          <img src="images/cs-bus-inspo-2.jpg" alt="Energy and motion reference" />
+          <span class="cs-pillar-img-label">Image placeholder</span>
+        </div>
+        <p class="cs-pillar-num">02</p>
+        <p class="cs-pillar-title">Energy in Motion</p>
+        <p class="cs-pillar-body">Flowing shapes and layered patterns reflect hydrogen, technology, and the movement of transit. Dynamic forms echo the energy beneath the surface.</p>
+      </div>
+
+      <div class="cs-pillar reveal" data-delay="200">
+        <!-- Replace src with your inspiration image -->
+        <div class="cs-pillar-img">
+          <img src="images/cs-bus-inspo-3.jpg" alt="Visibility and scale reference" />
+          <span class="cs-pillar-img-label">Image placeholder</span>
+        </div>
+        <p class="cs-pillar-num">03</p>
+        <p class="cs-pillar-title">Built to Be Seen</p>
+        <p class="cs-pillar-body">Every decision — color weight, form scale, contrast — was made for the street, not the screen. The design creates impact while moving and works from a distance.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DELIVERABLES -->
+  <section class="cs-section">
+    <p class="section-label reveal">Bringing the Brand to Life</p>
+    <h2 class="cs-heading reveal" style="max-width: 28ch;">The wrap became the foundation for a full event identity.</h2>
+
+    <div class="cs-mockup-grid">
+      <!-- Replace each src with your actual mockup images -->
+      <div class="cs-mock cs-mock-bus reveal">
+        <img src="images/cs-bus-mock-wrap.jpg" alt="Bus wrap mockup" />
+        <span class="cs-mock-label">Bus Wrap</span>
+      </div>
+      <div class="cs-mock cs-mock-banner reveal" data-delay="60">
+        <img src="images/cs-bus-mock-banner.jpg" alt="Event banner mockup" />
+        <span class="cs-mock-label">Event Banner</span>
+      </div>
+      <div class="cs-mock cs-mock-backdrop reveal" data-delay="100">
+        <img src="images/cs-bus-mock-backdrop.jpg" alt="Event backdrop mockup" />
+        <span class="cs-mock-label">Event Backdrop</span>
+      </div>
+      <div class="cs-mock cs-mock-trifold reveal" data-delay="140">
+        <img src="images/cs-bus-mock-trifold.jpg" alt="Trifold mockup" />
+        <span class="cs-mock-label">Trifold</span>
+      </div>
+      <div class="cs-mock cs-mock-giveaway reveal" data-delay="180">
+        <img src="images/cs-bus-mock-giveaway.jpg" alt="Giveaway item mockup" />
+        <span class="cs-mock-label">Giveaway</span>
+      </div>
+      <div class="cs-mock cs-mock-social reveal" data-delay="220">
+        <img src="images/cs-bus-mock-social.jpg" alt="Social graphic mockup" />
+        <span class="cs-mock-label">Social</span>
+      </div>
+    </div>
+
+    <p class="cs-mock-caption reveal">The visual language carried consistently across print, digital, and on-site experiences — banners, trifolds, giveaway items, and social graphics all extending the wrap's identity.</p>
+  </section>
+
+  <!-- IMPACT -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div>
+        <p class="section-label reveal">Impact</p>
+        <h2 class="cs-heading reveal">A launch the <em>city noticed.</em></h2>
+        <p class="cs-body reveal">The launch introduced RTD's first hydrogen fuel cell bus and Stockton's first commercial hydrogen fueling station, bringing together community leaders, transportation advocates, and local officials.</p>
+        <p class="cs-body reveal" data-delay="80" style="margin-top:18px;">The campaign received industry recognition from GDUSA and APTA, with strong community engagement and hundreds of thousands of digital impressions.</p>
+      </div>
+
+      <!-- Recognition -->
+      <div>
+        <p class="section-label reveal">Recognition</p>
+        <div class="cs-awards">
+
+          <div class="cs-award reveal" data-delay="60">
+            <div class="cs-award-logo">
+              <!-- Replace with: <img src="images/logo-gdusa.png" alt="GDUSA" /> -->
+              <span class="cs-award-logo-placeholder">Logo</span>
+            </div>
+            <div class="cs-award-meta">
+              <p class="cs-award-org">GDUSA</p>
+              <div class="cs-award-fields">
+                <div class="cs-award-field">
+                  <span class="cs-award-field-label">Category</span>
+                  <span class="cs-award-field-value">— Add category here —</span>
+                </div>
+                <div class="cs-award-field">
+                  <span class="cs-award-field-label">Date</span>
+                  <span class="cs-award-field-value">— Year —</span>
+                </div>
+                <div class="cs-award-field">
+                  <span class="cs-award-field-label">Received</span>
+                  <span class="cs-award-field-value">— Location / Program —</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cs-award reveal" data-delay="120">
+            <div class="cs-award-logo">
+              <!-- Replace with: <img src="images/logo-apta.png" alt="APTA" /> -->
+              <span class="cs-award-logo-placeholder">Logo</span>
+            </div>
+            <div class="cs-award-meta">
+              <p class="cs-award-org">APTA</p>
+              <div class="cs-award-fields">
+                <div class="cs-award-field">
+                  <span class="cs-award-field-label">Category</span>
+                  <span class="cs-award-field-value">— Add category here —</span>
+                </div>
+                <div class="cs-award-field">
+                  <span class="cs-award-field-label">Date</span>
+                  <span class="cs-award-field-value">— Year —</span>
+                </div>
+                <div class="cs-award-field">
+                  <span class="cs-award-field-label">Received</span>
+                  <span class="cs-award-field-value">— Location / Program —</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE FOOTER NAV -->
+  <div class="cs-nav-footer">
+    <a class="cs-back" href="work.html">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M8 1L3 6l5 5"/>
+      </svg>
+      All Work
+    </a>
+    <div class="cs-next">
+      <p class="cs-next-label">Next Project</p>
+      <a class="cs-next-link" href="case-study.html">Trial Coffee Packaging &nbsp;→</a>
+    </div>
+  </div>
+
+  <!-- FOOTER — matches site exactly -->
+  <footer>
+    <p>© 2025 Michael Rojo Gomez</p>
+    <img src="images/logo-mrg.png" alt="MRG" style="height:32px;width:32px;border-radius:50%;opacity:.35;object-fit:cover;" />
+    <a href="mailto:mikeegomez2@gmail.com">Get in touch</a>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    /* Hero content reveal on load */
+    window.addEventListener('load', function () {
+      var heroContent = document.querySelector('.cs-hero-content');
+      if (heroContent) heroContent.classList.add('visible');
+    });
+  </script>
+</body>
+</html>

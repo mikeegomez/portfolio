@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trail Coffee Roasters — Michael Rojo Gomez</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+
+    /* ============================================================
+       TRAIL COFFEE CASE STUDY — page-specific styles
+       ============================================================ */
+
+    /* ── Hero ── */
+    .cs-hero {
+      position: relative;
+      height: 100svh;
+      min-height: 560px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .cs-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 50%;
+      filter: brightness(0.5);
+      transform: scale(1.05);
+      transition: transform 9s ease;
+    }
+    .cs-hero-img.loaded { transform: scale(1); }
+
+    .cs-hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(240,237,231,1.0) 0%,
+        rgba(10,10,10,0.2)   55%,
+        rgba(10,10,10,0.0)   100%
+      );
+    }
+
+    .cs-hero-content {
+      position: relative;
+      width: 100%;
+      padding: 0 48px clamp(48px, 6vw, 80px);
+    }
+
+    .cs-hero-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s 0.1s, transform 0.6s 0.1s;
+    }
+
+    .cs-hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(52px, 8vw, 108px);
+      line-height: 0.96;
+      letter-spacing: -3px;
+      color: #f0ede7;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s 0.25s, transform 0.8s 0.25s;
+    }
+
+    .cs-hero-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(240,237,231,0.6);
+      max-width: 46ch;
+      line-height: 1.75;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.7s 0.45s, transform 0.7s 0.45s;
+    }
+
+    .cs-hero-content.visible .cs-hero-eyebrow,
+    .cs-hero-content.visible .cs-hero-title,
+    .cs-hero-content.visible .cs-hero-sub {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* ── Shared layout ── */
+    .cs-section { padding: 100px 48px; border-top: 1px solid #dedad3; }
+
+    .cs-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .cs-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -1px;
+      color: #0d0d0d;
+      margin-bottom: 28px;
+    }
+    .cs-heading em { font-style: italic; color: #aaa; }
+
+    .cs-body {
+      font-size: 15px;
+      font-weight: 300;
+      color: #555;
+      line-height: 1.8;
+      max-width: 54ch;
+    }
+    .cs-body + .cs-body { margin-top: 18px; }
+
+    /* ── Snapshot ── */
+    .cs-snapshot {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid #dedad3;
+      border-bottom: 1px solid #dedad3;
+      margin-top: 72px;
+    }
+
+    .cs-snap-item {
+      padding: 40px 32px 40px 0;
+      border-right: 1px solid #dedad3;
+    }
+    .cs-snap-item:first-child { padding-left: 0; }
+    .cs-snap-item:last-child  { border-right: none; padding-right: 0; padding-left: 32px; }
+    .cs-snap-item:not(:first-child):not(:last-child) { padding-left: 32px; }
+
+    .cs-snap-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    .cs-snap-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: 15px;
+      color: #0d0d0d;
+      line-height: 1.55;
+    }
+
+    /* ── Generic placeholder image ── */
+    .cs-img {
+      background: #e8e4de;
+      border: 1px solid #dedad3;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cs-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cs-img-label {
+      position: relative;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #aaa;
+      padding: 10px 12px;
+      z-index: 1;
+    }
+
+    /* ── Challenge: before/after ── */
+    .cs-before-after {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 56px;
+    }
+
+    .cs-before-after .cs-img { aspect-ratio: 4/5; flex-direction: column; justify-content: flex-end; }
+
+    .cs-ba-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: #f0ede7;
+      color: #0d0d0d;
+      padding: 4px 10px;
+    }
+
+    /* ── Concepts: 4-up grid ── */
+    .cs-concepts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 56px;
+    }
+
+    .cs-concept { display: flex; flex-direction: column; }
+
+    .cs-concept-img {
+      background: #e8e4de;
+      border: 1px solid #dedad3;
+      aspect-ratio: 4/3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cs-concept-img img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .cs-concept-img-label {
+      position: absolute;
+      bottom: 10px; left: 12px;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa;
+    }
+
+    .cs-concept-info {
+      padding: 20px 0 28px;
+      border-bottom: 1px solid #dedad3;
+    }
+
+    .cs-concept-num {
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; margin-bottom: 6px;
+    }
+
+    .cs-concept-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px; letter-spacing: -0.3px;
+      color: #0d0d0d; margin-bottom: 10px;
+    }
+
+    .cs-concept-body {
+      font-size: 13px; font-weight: 300;
+      color: #777; line-height: 1.7;
+    }
+
+    /* ── Process: 3-step horizontal ── */
+    .cs-process {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 56px;
+    }
+
+    .cs-process-step { display: flex; flex-direction: column; }
+
+    .cs-process-img {
+      background: #e8e4de;
+      border: 1px solid #dedad3;
+      aspect-ratio: 3/4;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cs-process-img img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .cs-process-info { padding: 18px 0 0; }
+
+    .cs-process-step-label {
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; margin-bottom: 6px;
+    }
+
+    .cs-process-step-title {
+      font-size: 13px; font-weight: 500;
+      color: #0d0d0d; margin-bottom: 6px;
+    }
+
+    .cs-process-step-body {
+      font-size: 12px; font-weight: 300;
+      color: #777; line-height: 1.65;
+    }
+
+    /* ── Final mockups: editorial grid ── */
+    .cs-finals {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      margin-top: 56px;
+    }
+
+    .cs-final {
+      background: #e8e4de;
+      border: 1px solid #dedad3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cs-final img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .cs-final-label {
+      position: absolute; bottom: 10px; left: 12px;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa;
+    }
+
+    /* Mosaic placements */
+    .cs-final-hero    { grid-column: 1 / 8;  aspect-ratio: 4/3; }
+    .cs-final-crop    { grid-column: 8 / 13; aspect-ratio: 3/4; }
+    .cs-final-holding { grid-column: 1 / 5;  aspect-ratio: 1; }
+    .cs-final-shelf   { grid-column: 5 / 9;  aspect-ratio: 1; }
+    .cs-final-detail  { grid-column: 9 / 13; aspect-ratio: 1; }
+
+    /* ── Dieline section ── */
+    .cs-dieline-wrap {
+      margin-top: 56px;
+    }
+
+    .cs-dieline-img {
+      background: #e8e4de;
+      border: 1px solid #dedad3;
+      aspect-ratio: 16/7;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cs-dieline-img img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: contain;
+      padding: 24px;
+    }
+
+    .cs-dieline-img .cs-img-label { padding: 10px 12px; }
+
+    .cs-dieline-callouts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #dedad3;
+    }
+
+    .cs-dieline-call {
+      padding: 24px 28px 24px 0;
+      border-right: 1px solid #dedad3;
+    }
+    .cs-dieline-call:last-child { border-right: none; padding-right: 0; padding-left: 28px; }
+    .cs-dieline-call:nth-child(2) { padding-left: 28px; }
+
+    .cs-dieline-call-title {
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #0d0d0d; margin-bottom: 6px;
+    }
+
+    .cs-dieline-call-body {
+      font-size: 12px; font-weight: 300;
+      color: #777; line-height: 1.65;
+    }
+
+    /* ── Footer nav (shared across pages) ── */
+    .cs-nav-footer {
+      padding: 56px 48px 80px;
+      border-top: 1px solid #dedad3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .cs-back {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #0d0d0d; border-bottom: 1.5px solid #0d0d0d;
+      padding-bottom: 3px;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: opacity 0.2s, gap 0.2s;
+    }
+    .cs-back:hover { opacity: 0.45; gap: 4px; }
+    .cs-back svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+    .cs-next { text-align: right; }
+    .cs-next-label {
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: #aaa; margin-bottom: 6px;
+    }
+    .cs-next-link {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px; letter-spacing: -0.3px;
+      color: #0d0d0d;
+      display: inline-flex; align-items: center; gap: 12px;
+      transition: gap 0.2s, opacity 0.2s;
+    }
+    .cs-next-link:hover { gap: 20px; opacity: 0.55; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .cs-two-col         { grid-template-columns: 1fr; gap: 40px; }
+      .cs-snapshot        { grid-template-columns: repeat(2, 1fr); }
+      .cs-before-after    { grid-template-columns: 1fr 1fr; }
+      .cs-process         { grid-template-columns: 1fr; gap: 40px; }
+      .cs-dieline-callouts{ grid-template-columns: 1fr; }
+      .cs-dieline-call    { border-right: none; border-bottom: 1px solid #dedad3; padding: 20px 0; }
+      .cs-dieline-call:last-child { border-bottom: none; }
+      .cs-dieline-call:nth-child(2) { padding-left: 0; }
+      .cs-finals { grid-template-columns: repeat(2,1fr); }
+      .cs-final-hero    { grid-column: 1 / 3; aspect-ratio: 16/9; }
+      .cs-final-crop    { grid-column: 1 / 2; aspect-ratio: 4/3; }
+      .cs-final-holding { grid-column: 2 / 3; aspect-ratio: 4/3; }
+      .cs-final-shelf   { grid-column: 1 / 2; aspect-ratio: 1; }
+      .cs-final-detail  { grid-column: 2 / 3; aspect-ratio: 1; }
+    }
+
+    @media (max-width: 768px) {
+      .cs-hero-content  { padding: 0 24px clamp(40px,5vw,60px); }
+      .cs-section       { padding: 72px 24px; }
+      .cs-concepts      { grid-template-columns: 1fr; }
+      .cs-snap-item     { padding: 28px 16px 28px 0; }
+      .cs-snap-item:not(:first-child):not(:last-child) { padding-left: 16px; }
+      .cs-snap-item:last-child { padding-left: 16px; }
+      .cs-nav-footer    { padding: 40px 24px 64px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cs-hero-img { transition: none; }
+      .cs-hero-eyebrow, .cs-hero-title, .cs-hero-sub { transition: none; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="cursor"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">
+        <img src="images/logo-mrg.png" alt="MRG" />
+      </div>
+      <span class="nav-logo-text">Michael Rojo Gomez</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"   data-page="index.html">Home</a></li>
+      <li><a href="work.html"    data-page="work.html">Work</a></li>
+      <li><a href="contact.html" data-page="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── 1. HERO ── -->
+  <section class="cs-hero">
+    <!-- Replace with your strongest final box mockup -->
+    <img
+      class="cs-hero-img"
+      src="images/cs-trail-hero.jpg"
+      alt="Trail Coffee Roasters — Daybreak packaging"
+      onload="this.classList.add('loaded')"
+    />
+    <div class="cs-hero-gradient"></div>
+    <div class="cs-hero-content">
+      <p class="cs-hero-eyebrow">Packaging Design &amp; Illustration</p>
+      <h1 class="cs-hero-title">Trail Coffee Roasters</h1>
+      <p class="cs-hero-sub">Creating a premium instant coffee experience through packaging design and original illustration.</p>
+    </div>
+  </section>
+
+  <!-- ── OVERVIEW + SNAPSHOT ── -->
+  <section class="cs-section" style="border-top: none;">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Overview</p>
+        <h2 class="cs-heading">A simple box transformed into a <em>brand experience.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">Trail Coffee Roasters wanted to elevate their instant coffee packaging beyond a basic labeled box. I transformed the package into a complete visual experience — inspired by exploration, nature, and the feeling of a new day.</p>
+      </div>
+    </div>
+
+    <div class="cs-snapshot">
+      <div class="cs-snap-item reveal">
+        <p class="cs-snap-label">Client</p>
+        <p class="cs-snap-value">Trail Coffee<br>Roasters</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="60">
+        <p class="cs-snap-label">Role</p>
+        <p class="cs-snap-value">Packaging Design<br>Illustration</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="120">
+        <p class="cs-snap-label">Deliverables</p>
+        <p class="cs-snap-value">Packaging<br>Illustration<br>Production Files</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="180">
+        <p class="cs-snap-label">Tools</p>
+        <p class="cs-snap-value">Illustrator<br>Photoshop</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 2. CHALLENGE ── -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">The Challenge</p>
+        <h2 class="cs-heading">A functional box that wasn't telling <em>any story.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">The original packaging relied on a simple front label, leaving most of the box unused. While functional, it didn't communicate Trail's premium coffee experience or the story behind the brand.</p>
+        <p class="cs-body">The goal: use every surface of the package intentionally — turning a commodity item into something worth picking up off a shelf.</p>
+      </div>
+    </div>
+
+    <!-- Before / After -->
+    <div class="cs-before-after reveal" data-delay="80">
+      <div class="cs-img">
+        <span class="cs-ba-tag">Before</span>
+        <!-- Replace with photo of original kraft box -->
+        <img src="images/cs-trail-before.jpg" alt="Original Trail Coffee kraft box packaging" />
+        <span class="cs-img-label">Original Packaging</span>
+      </div>
+      <div class="cs-img">
+        <span class="cs-ba-tag">After</span>
+        <!-- Replace with your final box photo/mockup -->
+        <img src="images/cs-trail-after.jpg" alt="Final Trail Coffee Daybreak packaging" />
+        <span class="cs-img-label">Final Packaging</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3. CONCEPTS ── -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Concept Development</p>
+        <h2 class="cs-heading">Four directions. <em>One clear winner.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">Trail already had outdoor-inspired elements woven through their brand — topographic patterns, a connection to exploration. I used those existing cues as a foundation and pushed each concept in a different direction to find the right fit.</p>
+      </div>
+    </div>
+
+    <div class="cs-concepts reveal" data-delay="80">
+
+      <div class="cs-concept">
+        <div class="cs-concept-img">
+          <img src="images/cs-trail-concept-01.jpg" alt="Direction 01 — Trail / Adventure" />
+          <span class="cs-concept-img-label">Direction 01</span>
+        </div>
+        <div class="cs-concept-info">
+          <p class="cs-concept-num">01</p>
+          <p class="cs-concept-title">Trail &amp; Adventure</p>
+          <p class="cs-concept-body">Connecting directly to the brand name through landscapes, trails, and a sense of forward movement.</p>
+        </div>
+      </div>
+
+      <div class="cs-concept">
+        <div class="cs-concept-img">
+          <img src="images/cs-trail-concept-02.jpg" alt="Direction 02 — Origin" />
+          <span class="cs-concept-img-label">Direction 02</span>
+        </div>
+        <div class="cs-concept-info">
+          <p class="cs-concept-num">02</p>
+          <p class="cs-concept-title">Origin</p>
+          <p class="cs-concept-body">Inspired by Nicaragua — connecting the packaging to where the coffee story begins.</p>
+        </div>
+      </div>
+
+      <div class="cs-concept">
+        <div class="cs-concept-img">
+          <img src="images/cs-trail-concept-03.jpg" alt="Direction 03 — Premium Abstract" />
+          <span class="cs-concept-img-label">Direction 03</span>
+        </div>
+        <div class="cs-concept-info">
+          <p class="cs-concept-num">03</p>
+          <p class="cs-concept-title">Premium Abstract</p>
+          <p class="cs-concept-body">A refined visual language designed for hospitality environments — minimal, confident, shelf-ready.</p>
+        </div>
+      </div>
+
+      <div class="cs-concept">
+        <div class="cs-concept-img">
+          <img src="images/cs-trail-concept-04.jpg" alt="Direction 04 — Premium Abstract II" />
+          <span class="cs-concept-img-label">Direction 04</span>
+        </div>
+        <div class="cs-concept-info">
+          <p class="cs-concept-num">04</p>
+          <p class="cs-concept-title">Premium Abstract II</p>
+          <p class="cs-concept-body">A second abstract variation pushing further into texture, color, and typographic restraint.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── 4. PROCESS ── -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Design Process</p>
+        <h2 class="cs-heading">Getting to the <em>final version.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">The final direction combined the strongest elements from multiple concepts — the storytelling of the Trail direction with the refined color language from the abstract exploration. Three rounds of focused iteration refined the composition, color, and hierarchy.</p>
+      </div>
+    </div>
+
+    <div class="cs-process">
+      <div class="cs-process-step reveal">
+        <div class="cs-process-img">
+          <img src="images/cs-trail-process-v1.jpg" alt="Version 1 — Early exploration" />
+        </div>
+        <div class="cs-process-info">
+          <p class="cs-process-step-label">Version 01</p>
+          <p class="cs-process-step-title">Early Exploration</p>
+          <p class="cs-process-step-body">Establishing the illustration style, color palette, and how the scene wraps around the box.</p>
+        </div>
+      </div>
+
+      <div class="cs-process-step reveal" data-delay="100">
+        <div class="cs-process-img">
+          <img src="images/cs-trail-process-v2.jpg" alt="Version 2 — Refining the composition" />
+        </div>
+        <div class="cs-process-info">
+          <p class="cs-process-step-label">Version 02</p>
+          <p class="cs-process-step-title">Refining the Composition</p>
+          <p class="cs-process-step-body">Separating the tree elements, refining the lighting, and tightening the typographic hierarchy.</p>
+        </div>
+      </div>
+
+      <div class="cs-process-step reveal" data-delay="200">
+        <div class="cs-process-img">
+          <img src="images/cs-trail-process-final.jpg" alt="Final adjustments" />
+        </div>
+        <div class="cs-process-info">
+          <p class="cs-process-step-label">Final</p>
+          <p class="cs-process-step-title">Final Adjustments</p>
+          <p class="cs-process-step-body">Last pass on color refinement, contrast, and ensuring every surface reads correctly on the physical box.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dieline -->
+    <div class="cs-dieline-wrap reveal" data-delay="80" style="margin-top: 72px;">
+      <p class="section-label" style="margin-bottom: 28px;">Packaging System</p>
+      <div class="cs-dieline-img">
+        <!-- Replace with your flat dieline -->
+        <img src="images/cs-trail-dieline.jpg" alt="Trail Coffee packaging dieline" />
+        <span class="cs-img-label">Production Dieline</span>
+      </div>
+      <div class="cs-dieline-callouts">
+        <div class="cs-dieline-call">
+          <p class="cs-dieline-call-title">Front</p>
+          <p class="cs-dieline-call-body">Product identity, illustration hero, and Daybreak product name.</p>
+        </div>
+        <div class="cs-dieline-call">
+          <p class="cs-dieline-call-title">Side Panels</p>
+          <p class="cs-dieline-call-body">Brewing instructions and the illustration wraps continuously across both sides.</p>
+        </div>
+        <div class="cs-dieline-call">
+          <p class="cs-dieline-call-title">Back</p>
+          <p class="cs-dieline-call-body">Nutrition information, barcode, and brand story — full production-ready layout.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 5. FINAL MOCKUPS ── -->
+  <section class="cs-section">
+    <p class="section-label reveal">Final Mockups</p>
+    <h2 class="cs-heading reveal" style="max-width: 20ch; margin-bottom: 0;">Trail Coffee Roasters — <em>Daybreak.</em></h2>
+
+    <!-- Mosaic — no captions, let it breathe -->
+    <div class="cs-finals">
+      <div class="cs-final cs-final-hero reveal">
+        <img src="images/cs-trail-final-hero.jpg" alt="Trail Coffee Daybreak box on table" />
+      </div>
+      <div class="cs-final cs-final-crop reveal" data-delay="60">
+        <img src="images/cs-trail-final-crop.jpg" alt="Illustration detail closeup" />
+      </div>
+      <div class="cs-final cs-final-holding reveal" data-delay="80">
+        <img src="images/cs-trail-final-holding.jpg" alt="Holding shot" />
+      </div>
+      <div class="cs-final cs-final-shelf reveal" data-delay="100">
+        <img src="images/cs-trail-final-shelf.jpg" alt="Shelf / hotel context" />
+      </div>
+      <div class="cs-final cs-final-detail reveal" data-delay="120">
+        <img src="images/cs-trail-final-detail.jpg" alt="Surface detail closeup" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 6. OUTCOME ── -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Outcome</p>
+        <h2 class="cs-heading">A package that earns its <em>place on the shelf.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">Trail Instant Coffee — Daybreak transformed from a simple packaged product into a premium brand experience that reflects Trail's identity and creates a foundation for future product variations.</p>
+        <p class="cs-body">The project showed that packaging isn't just a container — it's the first conversation a product has with someone who's never heard of it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER NAV -->
+  <div class="cs-nav-footer">
+    <a class="cs-back" href="work.html">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M8 1L3 6l5 5"/>
+      </svg>
+      All Work
+    </a>
+    <div class="cs-next">
+      <p class="cs-next-label">Next Project</p>
+      <a class="cs-next-link" href="simpo.html">Simpo &nbsp;→</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Michael Rojo Gomez</p>
+    <img src="images/logo-mrg.png" alt="MRG" style="height:32px;width:32px;border-radius:50%;opacity:.35;object-fit:cover;" />
+    <a href="mailto:mikeegomez2@gmail.com">Get in touch</a>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      var h = document.querySelector('.cs-hero-content');
+      if (h) h.classList.add('visible');
+    });
+  </script>
+</body>
+</html>

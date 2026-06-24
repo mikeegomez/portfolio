@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kissy Cakes — Michael Rojo Gomez</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+
+    /* ============================================================
+       KISSY CAKES CASE STUDY — page-specific styles
+       ============================================================ */
+
+    /* ── Hero ── */
+    .cs-hero {
+      position: relative;
+      height: 100svh;
+      min-height: 560px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .cs-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 50%;
+      filter: brightness(0.48);
+      transform: scale(1.05);
+      transition: transform 9s ease;
+    }
+    .cs-hero-img.loaded { transform: scale(1); }
+
+    .cs-hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(240,237,231,1.0) 0%,
+        rgba(10,10,10,0.2)   55%,
+        rgba(10,10,10,0.0)   100%
+      );
+    }
+
+    .cs-hero-content {
+      position: relative;
+      width: 100%;
+      padding: 0 48px clamp(48px, 6vw, 80px);
+    }
+
+    .cs-hero-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s 0.1s, transform 0.6s 0.1s;
+    }
+
+    .cs-hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(52px, 8vw, 108px);
+      line-height: 0.96;
+      letter-spacing: -3px;
+      color: #f0ede7;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.8s 0.25s, transform 0.8s 0.25s;
+    }
+
+    .cs-hero-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: rgba(240,237,231,0.6);
+      max-width: 46ch;
+      line-height: 1.75;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.7s 0.45s, transform 0.7s 0.45s;
+    }
+
+    .cs-hero-content.visible .cs-hero-eyebrow,
+    .cs-hero-content.visible .cs-hero-title,
+    .cs-hero-content.visible .cs-hero-sub {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* ── Shared section layout ── */
+    .cs-section { padding: 100px 48px; border-top: 1px solid #dedad3; }
+
+    .cs-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .cs-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -1px;
+      color: #0d0d0d;
+      margin-bottom: 28px;
+    }
+    .cs-heading em { font-style: italic; color: #aaa; }
+
+    .cs-body {
+      font-size: 15px;
+      font-weight: 300;
+      color: #555;
+      line-height: 1.8;
+      max-width: 54ch;
+    }
+    .cs-body + .cs-body { margin-top: 18px; }
+
+    /* ── Snapshot ── */
+    .cs-snapshot {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid #dedad3;
+      border-bottom: 1px solid #dedad3;
+      margin-top: 72px;
+    }
+
+    .cs-snap-item {
+      padding: 40px 32px 40px 0;
+      border-right: 1px solid #dedad3;
+    }
+    .cs-snap-item:first-child { padding-left: 0; }
+    .cs-snap-item:last-child  { border-right: none; padding-right: 0; padding-left: 32px; }
+    .cs-snap-item:not(:first-child):not(:last-child) { padding-left: 32px; }
+
+    .cs-snap-label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    .cs-snap-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: 15px;
+      color: #0d0d0d;
+      line-height: 1.55;
+    }
+
+    /* ── Generic image placeholder ── */
+    .cs-img {
+      background: #e8e4de;
+      border: 1px solid #dedad3;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .cs-img img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .cs-img-label {
+      position: relative;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; padding: 10px 12px; z-index: 1;
+    }
+
+    /* ── Challenge cards ── */
+    .cs-challenge-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 56px;
+    }
+
+    .cs-challenge-card {
+      padding: 32px 36px 32px 0;
+      border-right: 1px solid #dedad3;
+    }
+    .cs-challenge-card:last-child  { border-right: none; padding-right: 0; padding-left: 36px; }
+    .cs-challenge-card:nth-child(2) { padding-left: 36px; }
+
+    .cs-card-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 11px; color: #ccc;
+      letter-spacing: 1px; margin-bottom: 14px;
+    }
+
+    .cs-card-title {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #0d0d0d; margin-bottom: 10px;
+    }
+
+    .cs-card-body {
+      font-size: 13px; font-weight: 300;
+      color: #777; line-height: 1.7;
+    }
+
+    /* ── Mascot / split screen ── */
+    .cs-mascot-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 56px;
+    }
+
+    .cs-mascot-split .cs-img { aspect-ratio: 4/3; }
+
+    /* ── Logo process strip ── */
+    .cs-process-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 56px;
+    }
+
+    .cs-process-item { display: flex; flex-direction: column; }
+
+    .cs-process-img {
+      background: #e8e4de;
+      border: 1px solid #dedad3;
+      aspect-ratio: 4/3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cs-process-img img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .cs-process-info { padding: 18px 0 0; }
+
+    .cs-process-step-label {
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; margin-bottom: 6px;
+    }
+
+    .cs-process-step-title {
+      font-size: 13px; font-weight: 500;
+      color: #0d0d0d; margin-bottom: 6px;
+    }
+
+    .cs-process-step-body {
+      font-size: 12px; font-weight: 300;
+      color: #777; line-height: 1.65;
+    }
+
+    .cs-strip-caption {
+      margin-top: 20px;
+      font-size: 12px; font-weight: 300;
+      color: #aaa; font-style: italic;
+      max-width: 64ch;
+    }
+
+    /* ── Visual identity grid ── */
+    .cs-identity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 56px;
+    }
+
+    .cs-identity-item {
+      background: #e8e4de;
+      border: 1px solid #dedad3;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .cs-identity-item img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .cs-identity-label {
+      position: relative;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; padding: 10px 12px; z-index: 1;
+    }
+
+    .cs-identity-palette { aspect-ratio: 4/3; }
+    .cs-identity-type    { aspect-ratio: 4/3; }
+    .cs-identity-lockups { grid-column: 1 / 3; aspect-ratio: 21/9; }
+
+    /* ── Applications masonry ── */
+    .cs-gallery-note {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; margin-bottom: 28px;
+    }
+
+    .cs-gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+    }
+
+    .cs-gal {
+      background: #e8e4de;
+      border: 1px solid #dedad3;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .cs-gal img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    .cs-gal-label {
+      position: relative;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; padding: 10px 12px; z-index: 1;
+    }
+
+    /* Masonry placements */
+    .cs-gal-packaging { grid-column: 1 / 6;  aspect-ratio: 4/3; }
+    .cs-gal-stickers  { grid-column: 6 / 9;  aspect-ratio: 3/4; }
+    .cs-gal-apron     { grid-column: 9 / 13; aspect-ratio: 3/4; }
+    .cs-gal-social    { grid-column: 1 / 5;  aspect-ratio: 1; }
+    .cs-gal-menu      { grid-column: 5 / 9;  aspect-ratio: 1; }
+    .cs-gal-merch     { grid-column: 9 / 13; aspect-ratio: 1; }
+
+    /* ── Menu split ── */
+    .cs-menu-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 56px;
+    }
+
+    .cs-menu-split .cs-img { aspect-ratio: 3/4; }
+
+    /* ── Outcome — large image + text ── */
+    .cs-outcome-img {
+      background: #e8e4de;
+      border: 1px solid #dedad3;
+      aspect-ratio: 16/7;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 56px;
+    }
+
+    .cs-outcome-img img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    /* ── Reflection — centered ── */
+    .cs-reflection {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .cs-reflection .cs-heading {
+      font-size: clamp(28px, 3.5vw, 44px);
+    }
+
+    .cs-reflection .cs-body {
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .cs-reflection-quote {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-style: italic;
+      color: #aaa;
+      line-height: 1.45;
+      letter-spacing: -0.3px;
+      margin: 0 auto 32px;
+      max-width: 36ch;
+    }
+
+    /* ── Footer nav ── */
+    .cs-nav-footer {
+      padding: 56px 48px 80px;
+      border-top: 1px solid #dedad3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .cs-back {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #0d0d0d; border-bottom: 1.5px solid #0d0d0d;
+      padding-bottom: 3px;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: opacity 0.2s, gap 0.2s;
+    }
+    .cs-back:hover { opacity: 0.45; gap: 4px; }
+    .cs-back svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+    .cs-next { text-align: right; }
+    .cs-next-label {
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: #aaa; margin-bottom: 6px;
+    }
+    .cs-next-link {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px; letter-spacing: -0.3px;
+      color: #0d0d0d;
+      display: inline-flex; align-items: center; gap: 12px;
+      transition: gap 0.2s, opacity 0.2s;
+    }
+    .cs-next-link:hover { gap: 20px; opacity: 0.55; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .cs-two-col          { grid-template-columns: 1fr; gap: 40px; }
+      .cs-challenge-cards  { grid-template-columns: 1fr; gap: 0; }
+      .cs-challenge-card   { border-right: none; border-bottom: 1px solid #dedad3; padding: 28px 0; }
+      .cs-challenge-card:last-child { border-bottom: none; }
+      .cs-challenge-card:nth-child(2) { padding-left: 0; }
+      .cs-mascot-split     { grid-template-columns: 1fr; }
+      .cs-process-strip    { grid-template-columns: 1fr; gap: 40px; }
+      .cs-identity-lockups { grid-column: 1; }
+      .cs-identity-grid    { grid-template-columns: 1fr; }
+      .cs-snapshot         { grid-template-columns: repeat(2, 1fr); }
+      .cs-gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .cs-gal-packaging { grid-column: 1 / 3; aspect-ratio: 16/9; }
+      .cs-gal-stickers  { grid-column: 1 / 2; aspect-ratio: 4/3; }
+      .cs-gal-apron     { grid-column: 2 / 3; aspect-ratio: 4/3; }
+      .cs-gal-social    { grid-column: 1 / 2; aspect-ratio: 1; }
+      .cs-gal-menu      { grid-column: 2 / 3; aspect-ratio: 1; }
+      .cs-gal-merch     { grid-column: 1 / 3; aspect-ratio: 16/9; }
+      .cs-menu-split    { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .cs-hero-content { padding: 0 24px clamp(40px,5vw,60px); }
+      .cs-section      { padding: 72px 24px; }
+      .cs-snap-item    { padding: 28px 16px 28px 0; }
+      .cs-snap-item:not(:first-child):not(:last-child) { padding-left: 16px; }
+      .cs-snap-item:last-child { padding-left: 16px; }
+      .cs-nav-footer   { padding: 40px 24px 64px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cs-hero-img { transition: none; }
+      .cs-hero-eyebrow, .cs-hero-title, .cs-hero-sub { transition: none; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="cursor"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">
+        <img src="images/logo-mrg.png" alt="MRG" />
+      </div>
+      <span class="nav-logo-text">Michael Rojo Gomez</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"   data-page="index.html">Home</a></li>
+      <li><a href="work.html"    data-page="work.html">Work</a></li>
+      <li><a href="contact.html" data-page="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="cs-hero">
+    <!-- Replace with your strongest brand/packaging shot or logo lockup on a background -->
+    <img
+      class="cs-hero-img"
+      src="images/cs-kc-hero.jpg"
+      alt="Kissy Cakes brand identity"
+      onload="this.classList.add('loaded')"
+    />
+    <div class="cs-hero-gradient"></div>
+    <div class="cs-hero-content">
+      <p class="cs-hero-eyebrow">Brand Identity &middot; Packaging &middot; Social &middot; Menu Design</p>
+      <h1 class="cs-hero-title">Kissy Cakes</h1>
+      <p class="cs-hero-sub">A playful brand identity built on personality, nostalgia, and handmade charm — created for a home bakery that deserved a real brand.</p>
+    </div>
+  </section>
+
+  <!-- ── OVERVIEW + SNAPSHOT ── -->
+  <section class="cs-section" style="border-top: none;">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Overview</p>
+        <h2 class="cs-heading">A home bakery that needed an identity as <em>warm as its products.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">Kissy Cakes began as a passion project by Kristine Gutierrez, sharing her love of baking with friends, family, and customers. Before the brand identity, her business existed mostly through product photos and social posts — without a consistent visual system.</p>
+        <p class="cs-body">She wanted something cute, fun, and personal. Something that felt like her — not like a corporate bakery chain.</p>
+      </div>
+    </div>
+
+    <div class="cs-snapshot">
+      <div class="cs-snap-item reveal">
+        <p class="cs-snap-label">Client</p>
+        <p class="cs-snap-value">Kissy Cakes<br>Kristine Gutierrez</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="60">
+        <p class="cs-snap-label">Role</p>
+        <p class="cs-snap-value">Brand Designer<br>UI Designer</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="120">
+        <p class="cs-snap-label">Deliverables</p>
+        <p class="cs-snap-value">Identity System<br>Packaging<br>Social &amp; Menu</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="180">
+        <p class="cs-snap-label">Tools</p>
+        <p class="cs-snap-value">Illustrator<br>Photoshop<br>Figma</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CHALLENGE ── -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">The Challenge</p>
+        <h2 class="cs-heading">Turning personality into <em>a system.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">The challenge was to create a cohesive identity that could scale across packaging, merchandise, and digital platforms — while still feeling handmade and personal. Starting from zero meant every element had to be built intentionally.</p>
+      </div>
+    </div>
+
+    <div class="cs-challenge-cards">
+      <div class="cs-challenge-card reveal">
+        <p class="cs-card-num">01</p>
+        <p class="cs-card-title">No Visual Identity</p>
+        <p class="cs-card-body">No logo, no color system, no typography — just a name and a lot of heart to work with.</p>
+      </div>
+      <div class="cs-challenge-card reveal" data-delay="80">
+        <p class="cs-card-num">02</p>
+        <p class="cs-card-title">No Packaging System</p>
+        <p class="cs-card-body">Products were going out the door without any branded packaging — a missed opportunity at every delivery.</p>
+      </div>
+      <div class="cs-challenge-card reveal" data-delay="160">
+        <p class="cs-card-num">03</p>
+        <p class="cs-card-title">Inconsistent Social Presence</p>
+        <p class="cs-card-body">Social posts looked different every time — great product photos, but nothing tying the brand together visually.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CREATIVE DIRECTION ── -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Creative Direction</p>
+        <h2 class="cs-heading">A mascot-driven identity built to <em>feel alive.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">Instead of a traditional bakery logo, the identity was built around a character-based system — inspired by Kristine's love of cats, baking, and nostalgic animated aesthetics. The goal was a brand that had personality in every application, not just the logo.</p>
+      </div>
+    </div>
+
+    <div class="cs-mascot-split reveal" data-delay="80">
+      <div class="cs-img">
+        <!-- Replace with early sketches / character concepts -->
+        <img src="images/cs-kc-sketches.jpg" alt="Early mascot character sketches" />
+        <span class="cs-img-label">Early Sketches</span>
+      </div>
+      <div class="cs-img">
+        <!-- Replace with final mascot illustration -->
+        <img src="images/cs-kc-mascot-final.jpg" alt="Final Kissy Cakes mascot" />
+        <span class="cs-img-label">Final Mascot</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LOGO DEVELOPMENT ── -->
+  <section class="cs-section">
+    <div class="reveal">
+      <p class="section-label">Logo Development</p>
+      <h2 class="cs-heading" style="max-width: 22ch;">From concept <em>to character.</em></h2>
+    </div>
+
+    <div class="cs-process-strip">
+      <div class="cs-process-item reveal">
+        <div class="cs-process-img">
+          <img src="images/cs-kc-logo-sketch-1.jpg" alt="Rough cat concept sketch" />
+        </div>
+        <div class="cs-process-info">
+          <p class="cs-process-step-label">Sketch 01</p>
+          <p class="cs-process-step-title">Rough Cat Concept</p>
+          <p class="cs-process-step-body">Exploring the character's personality — expression, proportion, and how it might feel at small sizes.</p>
+        </div>
+      </div>
+      <div class="cs-process-item reveal" data-delay="100">
+        <div class="cs-process-img">
+          <img src="images/cs-kc-logo-sketch-2.jpg" alt="Refined cupcake-cat direction" />
+        </div>
+        <div class="cs-process-info">
+          <p class="cs-process-step-label">Sketch 02</p>
+          <p class="cs-process-step-title">Cupcake-Cat Direction</p>
+          <p class="cs-process-step-body">Merging the character with a baking element — locking in the cupcake-cat concept that would become the final mark.</p>
+        </div>
+      </div>
+      <div class="cs-process-item reveal" data-delay="200">
+        <div class="cs-process-img">
+          <img src="images/cs-kc-logo-final.jpg" alt="Final mascot logo" />
+        </div>
+        <div class="cs-process-info">
+          <p class="cs-process-step-label">Final</p>
+          <p class="cs-process-step-title">Mascot Logo</p>
+          <p class="cs-process-step-body">The finished mark — recognizable at sticker size, social avatar size, and printed large on packaging.</p>
+        </div>
+      </div>
+    </div>
+    <p class="cs-strip-caption reveal" data-delay="80">Exploration focused less on traditional logo constraints and more on personality, expression, and recognizability across every application.</p>
+  </section>
+
+  <!-- ── VISUAL IDENTITY ── -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Visual Identity</p>
+        <h2 class="cs-heading">Color, type, <em>and system.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">The visual system communicates warmth, sweetness, and approachability while maintaining clarity across print and digital. Soft pink-based tones, a friendly typeface selection, and flexible logo lockups give the brand room to breathe in any context.</p>
+      </div>
+    </div>
+
+    <div class="cs-identity-grid reveal" data-delay="80">
+      <div class="cs-identity-item cs-identity-palette">
+        <img src="images/cs-kc-palette.jpg" alt="Kissy Cakes color palette" />
+        <span class="cs-identity-label">Color Palette</span>
+      </div>
+      <div class="cs-identity-item cs-identity-type">
+        <img src="images/cs-kc-typography.jpg" alt="Kissy Cakes typography" />
+        <span class="cs-identity-label">Typography</span>
+      </div>
+      <div class="cs-identity-item cs-identity-lockups">
+        <img src="images/cs-kc-lockups.jpg" alt="Logo lockups — primary, secondary, icon" />
+        <span class="cs-identity-label">Logo Lockups</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BRAND APPLICATIONS ── -->
+  <section class="cs-section">
+    <p class="section-label reveal">Brand Applications</p>
+    <h2 class="cs-heading reveal" style="max-width: 24ch; margin-bottom: 48px;">Where the <em>brand lives.</em></h2>
+    <p class="cs-gallery-note reveal">The identity was designed for real-world application — not just digital presentation.</p>
+
+    <div class="cs-gallery">
+      <div class="cs-gal cs-gal-packaging reveal">
+        <img src="images/cs-kc-app-packaging.jpg" alt="Kissy Cakes packaging box" />
+        <span class="cs-gal-label">Packaging</span>
+      </div>
+      <div class="cs-gal cs-gal-stickers reveal" data-delay="60">
+        <img src="images/cs-kc-app-stickers.jpg" alt="Kissy Cakes sticker close-ups" />
+        <span class="cs-gal-label">Stickers</span>
+      </div>
+      <div class="cs-gal cs-gal-apron reveal" data-delay="80">
+        <img src="images/cs-kc-app-apron.jpg" alt="Kissy Cakes apron in use" />
+        <span class="cs-gal-label">Apron</span>
+      </div>
+      <div class="cs-gal cs-gal-social reveal" data-delay="100">
+        <img src="images/cs-kc-app-social.jpg" alt="Kissy Cakes social media posts" />
+        <span class="cs-gal-label">Social</span>
+      </div>
+      <div class="cs-gal cs-gal-menu reveal" data-delay="120">
+        <img src="images/cs-kc-app-menu.jpg" alt="Kissy Cakes menu design" />
+        <span class="cs-gal-label">Menu</span>
+      </div>
+      <div class="cs-gal cs-gal-merch reveal" data-delay="140">
+        <img src="images/cs-kc-app-merch.jpg" alt="Kissy Cakes merchandise" />
+        <span class="cs-gal-label">Merch</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MENU DESIGN ── -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Menu Design</p>
+        <h2 class="cs-heading">Designing the <em>ordering experience.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">Beyond visual identity, the menu was designed to improve clarity and ordering flow while maintaining the playful brand tone. Every section, label, and layout choice was made to make ordering feel easy — and still feel like Kissy Cakes.</p>
+      </div>
+    </div>
+
+    <div class="cs-menu-split reveal" data-delay="80">
+      <div class="cs-img">
+        <img src="images/cs-kc-menu-full.jpg" alt="Full menu design" />
+        <span class="cs-img-label">Full Menu</span>
+      </div>
+      <div class="cs-img">
+        <img src="images/cs-kc-menu-detail.jpg" alt="Menu detail close-up" />
+        <span class="cs-img-label">Detail</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── OUTCOME ── -->
+  <section class="cs-section">
+    <p class="section-label reveal">Outcome</p>
+    <h2 class="cs-heading reveal" style="max-width: 24ch; margin-bottom: 48px;">A brand that feels like <em>a person.</em></h2>
+
+    <div class="cs-outcome-img reveal" data-delay="60">
+      <!-- Replace with your strongest real-life application shot -->
+      <img src="images/cs-kc-outcome.jpg" alt="Kissy Cakes brand in use" />
+    </div>
+
+    <div class="cs-two-col">
+      <p class="cs-body reveal">Kissy Cakes evolved from an informal home bakery into a recognizable brand with consistency across packaging, social media, and every customer touchpoint.</p>
+      <p class="cs-body reveal" data-delay="80">Most importantly, it reflected the personality behind the business — playful, warm, and handmade. The identity didn't just make the brand look good. It made it feel like Kristine.</p>
+    </div>
+  </section>
+
+  <!-- ── REFLECTION ── -->
+  <section class="cs-section">
+    <div class="cs-reflection">
+      <p class="section-label" style="justify-content: center; margin-bottom: 40px;">Reflection</p>
+      <p class="cs-reflection-quote reveal">"Great branding doesn't only belong to large companies — it also belongs to small, personal businesses that deserve thoughtful design."</p>
+      <p class="cs-body reveal" data-delay="80" style="text-align: center; max-width: 52ch;">This project was created for a close friend, but it reinforced something I carry into every project. Seeing the identity come to life in real use — and watching customers respond to it — made this one of the most meaningful things I've worked on.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER NAV -->
+  <div class="cs-nav-footer">
+    <a class="cs-back" href="work.html">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M8 1L3 6l5 5"/>
+      </svg>
+      All Work
+    </a>
+    <div class="cs-next">
+      <p class="cs-next-label">Next Project</p>
+      <a class="cs-next-link" href="trail.html">Trail Coffee Roasters &nbsp;→</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Michael Rojo Gomez</p>
+    <img src="images/logo-mrg.png" alt="MRG" style="height:32px;width:32px;border-radius:50%;opacity:.35;object-fit:cover;" />
+    <a href="mailto:mikeegomez2@gmail.com">Get in touch</a>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      var h = document.querySelector('.cs-hero-content');
+      if (h) h.classList.add('visible');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Work by Michael Rojo Gomez — graphic design, branding, app design, and illustration projects." />
+  <title>Work — Michael Rojo Gomez</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <div class="cursor"></div>
+
+  <!-- Floating image preview on hover (desktop) -->
+  <div class="work-item-preview" id="work-preview">
+    <img src="" alt="" />
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">
+        <img src="images/logo-mrg.png" alt="MRG" />
+      </div>
+      <span class="nav-logo-text">Michael Rojo Gomez</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"   data-page="index.html">Home</a></li>
+      <li><a href="work.html"    data-page="work.html">Work</a></li>
+      <li><a href="contact.html" data-page="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="work-hero">
+    <h1 class="reveal">Selected<br><em style="font-style:italic;color:#999;">Work.</em></h1>
+    <p class="reveal" data-delay="150">Six projects across branding, digital design, illustration, and strategy.</p>
+  </div>
+
+  <!-- WORK LIST -->
+  <!-- 
+    For each work-item:
+    - data-preview="images/your-image.jpg"  → the image shown on hover
+    - Change href to a case study page if you build one, or leave as "#"
+    - Update title, tags, and year per project
+  -->
+  <ul class="work-list" style="list-style:none;">
+
+    <li class="work-item reveal"
+        data-preview="images/work-splitify.jpg">
+      <a href="#" style="display:contents;">
+        <span class="work-item-num">01</span>
+        <span class="work-item-title">Splitify</span>
+        <span class="work-item-tags">App Design &nbsp;/&nbsp; UX</span>
+        <span class="work-item-year">2024</span>
+      </a>
+    </li>
+
+    <li class="work-item reveal" data-delay="60"
+        data-preview="images/work-simpo.jpg">
+      <a href="#" style="display:contents;">
+        <span class="work-item-num">02</span>
+        <span class="work-item-title">Simpo</span>
+        <span class="work-item-tags">Brand Strategy &nbsp;/&nbsp; Identity</span>
+        <span class="work-item-year">2023</span>
+      </a>
+    </li>
+
+    <li class="work-item reveal" data-delay="120"
+        data-preview="images/work-03.jpg">
+      <a href="#" style="display:contents;">
+        <span class="work-item-num">03</span>
+        <span class="work-item-title">Project Three</span>
+        <span class="work-item-tags">Branding &nbsp;/&nbsp; Print</span>
+        <span class="work-item-year">2023</span>
+      </a>
+    </li>
+
+    <li class="work-item reveal" data-delay="180"
+        data-preview="images/work-04.jpg">
+      <a href="#" style="display:contents;">
+        <span class="work-item-num">04</span>
+        <span class="work-item-title">Project Four</span>
+        <span class="work-item-tags">Illustration &nbsp;/&nbsp; Editorial</span>
+        <span class="work-item-year">2022</span>
+      </a>
+    </li>
+
+    <li class="work-item reveal" data-delay="240"
+        data-preview="images/work-05.jpg">
+      <a href="#" style="display:contents;">
+        <span class="work-item-num">05</span>
+        <span class="work-item-title">Project Five</span>
+        <span class="work-item-tags">Graphic Design &nbsp;/&nbsp; Identity</span>
+        <span class="work-item-year">2022</span>
+      </a>
+    </li>
+
+    <li class="work-item reveal" data-delay="300"
+        data-preview="images/work-graphic.jpg">
+      <a href="#" style="display:contents;">
+        <span class="work-item-num">06</span>
+        <span class="work-item-title">Graphic Design Portfolio</span>
+        <span class="work-item-tags">Identity &nbsp;/&nbsp; Print &nbsp;/&nbsp; Collateral</span>
+        <span class="work-item-year">Ongoing</span>
+      </a>
+    </li>
+
+  </ul>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Michael Rojo Gomez</p>
+    <a href="mailto:mikeegomez2@gmail.com">Get in touch</a>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

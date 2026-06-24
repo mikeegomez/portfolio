@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Splitify — App design case study by Michael Rojo Gomez." />
+  <title>Splitify — Michael Rojo Gomez</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* ================================================
+       CASE STUDY — page-specific styles
+       ================================================ */
+
+    /* ── Hero ── */
+    .cs-hero {
+      margin-top: 88px; /* clear fixed nav */
+      width: 100%;
+      height: 90vh;
+      overflow: hidden;
+      position: relative;
+      background: #e0ddd8;
+    }
+
+    .cs-hero img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* Full-bleed image caption */
+    .cs-hero-caption {
+      position: absolute;
+      bottom: 24px; right: 32px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ── Title block ── */
+    .cs-title-block {
+      padding: 80px 48px 64px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 80px;
+      align-items: end;
+      border-bottom: 1px solid #e0ddd8;
+    }
+
+    .cs-title-block h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(40px, 5.5vw, 76px);
+      line-height: 1.0;
+      letter-spacing: -2px;
+    }
+
+    .cs-title-block h1 em {
+      font-style: italic;
+      color: #999;
+    }
+
+    /* Meta sidebar */
+    .cs-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 24px;
+      padding-bottom: 8px;
+    }
+
+    .cs-meta-item h4 {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #bbb;
+      margin-bottom: 6px;
+    }
+
+    .cs-meta-item p,
+    .cs-meta-item a {
+      font-size: 13px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .cs-meta-item a {
+      border-bottom: 1px solid #ccc;
+      transition: border-color .2s, color .2s;
+    }
+    .cs-meta-item a:hover { color: #111; border-color: #111; }
+
+    /* ── Overview ── */
+    .cs-overview {
+      padding: 80px 48px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 80px;
+      border-bottom: 1px solid #e0ddd8;
+    }
+
+    .cs-section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #bbb;
+      padding-top: 6px;
+    }
+
+    .cs-overview-text h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.25;
+      letter-spacing: -.5px;
+      margin-bottom: 24px;
+      max-width: 580px;
+    }
+
+    .cs-overview-text p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.85;
+      max-width: 580px;
+    }
+
+    .cs-overview-text p + p { margin-top: 16px; }
+
+    /* ── Image sections ── */
+    .cs-images-full {
+      padding: 0;
+    }
+
+    .cs-img-full {
+      width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: #e8e5e0;
+    }
+
+    .cs-img-full img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+
+    .cs-img-full:hover img { transform: scale(1.02); }
+
+    /* Two-up image grid */
+    .cs-images-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px 0;
+    }
+
+    .cs-img-half {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: #e8e5e0;
+    }
+
+    .cs-img-half img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+
+    .cs-img-half:hover img { transform: scale(1.03); }
+
+    /* Three-up image grid */
+    .cs-images-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .cs-img-third {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: #e8e5e0;
+    }
+
+    .cs-img-third img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+
+    .cs-img-third:hover img { transform: scale(1.03); }
+
+    /* Image captions */
+    .cs-caption {
+      padding: 12px 48px;
+      font-size: 11px;
+      color: #bbb;
+      letter-spacing: .5px;
+    }
+
+    /* ── Results ── */
+    .cs-results {
+      padding: 80px 48px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 80px;
+      border-top: 1px solid #e0ddd8;
+      border-bottom: 1px solid #e0ddd8;
+    }
+
+    .cs-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+
+    .cs-metric {}
+
+    .cs-metric-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(40px, 5vw, 64px);
+      letter-spacing: -2px;
+      line-height: 1;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    .cs-metric-label {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    /* ── Quote ── */
+    .cs-quote {
+      padding: 100px 48px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 80px;
+    }
+
+    .cs-quote-text blockquote {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(22px, 3vw, 36px);
+      line-height: 1.4;
+      letter-spacing: -.5px;
+      color: #111;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .cs-quote-text blockquote::before {
+      content: '\201C';
+      font-size: 120px;
+      line-height: 0;
+      position: absolute;
+      top: 40px; left: -20px;
+      color: #e0ddd8;
+      font-family: 'DM Serif Display', serif;
+    }
+
+    .cs-quote-text cite {
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #bbb;
+    }
+
+    /* ── Next / Prev nav ── */
+    .cs-nav {
+      padding: 60px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #e0ddd8;
+    }
+
+    .cs-nav a {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cs-nav-dir {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #bbb;
+    }
+
+    .cs-nav-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      letter-spacing: -.3px;
+      color: #111;
+      transition: color .2s;
+    }
+
+    .cs-nav a:hover .cs-nav-title { color: #666; }
+
+    .cs-nav a:last-child { text-align: right; }
+
+    /* ================================================
+       RESPONSIVE
+       ================================================ */
+    @media (max-width: 768px) {
+      .cs-hero          { height: 55vh; margin-top: 72px; }
+
+      .cs-title-block   { grid-template-columns: 1fr; gap: 40px; padding: 48px 24px; }
+      .cs-meta          { grid-template-columns: 1fr 1fr; }
+
+      .cs-overview,
+      .cs-results,
+      .cs-quote         { grid-template-columns: 1fr; gap: 32px; padding: 60px 24px; }
+
+      .cs-section-label { display: none; }
+
+      .cs-metrics       { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .cs-metrics .cs-metric:last-child { grid-column: 1 / -1; }
+
+      .cs-images-grid   { grid-template-columns: 1fr; }
+      .cs-images-trio   { grid-template-columns: 1fr 1fr; }
+      .cs-caption       { padding: 10px 24px; }
+
+      .cs-nav           { padding: 40px 24px; }
+      .cs-quote-text blockquote::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">
+        <img src="images/logo-mrg.png" alt="MRG" />
+      </div>
+      <span class="nav-logo-text">Michael Rojo Gomez</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"   data-page="index.html">Home</a></li>
+      <li><a href="work.html"    data-page="work.html">Work</a></li>
+      <li><a href="contact.html" data-page="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO IMAGE ── -->
+  <div class="cs-hero">
+    <!--
+      Replace with your actual hero image.
+      Ideal size: 2400 × 1350px, landscape.
+    -->
+    <img src="images/web_rtd_hero.jpg" alt="RTD Hydrogen Bus hero" />
+    <span class="cs-hero-caption">Splitify, 2024</span>
+  </div>
+
+  <!-- ── TITLE + META ── -->
+  <div class="cs-title-block reveal">
+    <h1>Splitify<br><em>App Design.</em></h1>
+    <div class="cs-meta">
+      <div class="cs-meta-item">
+        <h4>Client</h4>
+        <p>Splitify Inc.</p>
+      </div>
+      <div class="cs-meta-item">
+        <h4>Year</h4>
+        <p>2024</p>
+      </div>
+      <div class="cs-meta-item">
+        <h4>Role</h4>
+        <p>UX Design<br>Visual Design<br>Prototyping</p>
+      </div>
+      <div class="cs-meta-item">
+        <h4>Tools</h4>
+        <p>Figma<br>Adobe Illustrator</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── OVERVIEW / SCOPE ── -->
+  <div class="cs-overview reveal">
+    <span class="cs-section-label">Overview</span>
+    <div class="cs-overview-text">
+      <h2>Reducing friction when splitting large expenses.</h2>
+      <p>
+        Splitify is a platform for users to save, manage, and collaborate with others to settle shared expenses. I worked alongside the founding team to design a product that feels effortless — removing the awkwardness of asking friends for money.
+      </p>
+      <p>
+        The scope of work included end-to-end UX flows, a full visual design system, and a clickable prototype for investor presentations.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── IMAGE: Full bleed ── -->
+  <div class="cs-img-full reveal">
+    <!-- Replace with your work image -->
+    <img src="images/web_rtd_build-a-bus.jpg" alt="Splitify onboarding screens" />
+  </div>
+  <p class="cs-caption">Onboarding flow — first-run experience</p>
+
+  <!-- ── IMAGE: Two-up grid ── -->
+  <div class="cs-images-grid">
+    <div class="cs-img-half reveal">
+      <img src="images/cs-splitify-02.jpg" alt="Splitify dashboard" />
+    </div>
+    <div class="cs-img-half reveal" data-delay="100">
+      <img src="images/cs-splitify-03.jpg" alt="Splitify expense detail" />
+    </div>
+  </div>
+  <p class="cs-caption">Dashboard overview and expense detail views</p>
+
+  <!-- ── IMAGE: Three-up grid ── -->
+  <div class="cs-images-trio" style="margin-top: 4px;">
+    <div class="cs-img-third reveal">
+      <img src="images/cs-splitify-04.jpg" alt="Splitify notification" />
+    </div>
+    <div class="cs-img-third reveal" data-delay="80">
+      <img src="images/cs-splitify-05.jpg" alt="Splitify payment confirmation" />
+    </div>
+    <div class="cs-img-third reveal" data-delay="160">
+      <img src="images/cs-splitify-06.jpg" alt="Splitify profile screen" />
+    </div>
+  </div>
+  <p class="cs-caption">Notification, payment confirmation, and profile</p>
+
+  <!-- ── RESULTS / METRICS ── -->
+  <div class="cs-results reveal">
+    <span class="cs-section-label">Results</span>
+    <div class="cs-metrics">
+      <div class="cs-metric">
+        <div class="cs-metric-value">94%</div>
+        <div class="cs-metric-label">Task completion rate in usability testing</div>
+      </div>
+      <div class="cs-metric">
+        <div class="cs-metric-value">3×</div>
+        <div class="cs-metric-label">Faster expense settlement vs. prior solution</div>
+      </div>
+      <div class="cs-metric">
+        <div class="cs-metric-value">12</div>
+        <div class="cs-metric-label">Screens delivered for investor prototype</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CLIENT QUOTE ── -->
+  <div class="cs-quote reveal">
+    <span class="cs-section-label">Quote</span>
+    <div class="cs-quote-text">
+      <blockquote>
+        "Mike brought clarity to a problem we had been struggling to communicate. The designs spoke for themselves."
+      </blockquote>
+      <cite>— Client Name, Title, Company</cite>
+    </div>
+  </div>
+
+  <!-- ── PROJECT NAVIGATION ── -->
+  <div class="cs-nav">
+    <a href="work.html">
+      <span class="cs-nav-dir">← All Work</span>
+      <span class="cs-nav-title">Back to index</span>
+    </a>
+    <a href="#">
+      <span class="cs-nav-dir">Next Project →</span>
+      <span class="cs-nav-title">Simpo</span>
+    </a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Michael Rojo Gomez</p>
+    <a href="mailto:mikeegomez2@gmail.com">Get in touch</a>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

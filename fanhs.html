@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FANHS Gala — Michael Rojo Gomez</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+
+    /* ============================================================
+       FANHS GALA CASE STUDY — page-specific styles
+       ============================================================ */
+
+    /* ── Before / After — social graphic treatment ── */
+    .cs-before-after-fanhs {
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr;
+      gap: 0;
+      align-items: center;
+      margin-top: 56px;
+    }
+
+    .cs-baf-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cs-baf-tag {
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; margin-bottom: 10px;
+    }
+
+    .cs-baf-img {
+      background: #e4dfd8; border: 1px solid #dedad3;
+      position: relative; overflow: hidden;
+      aspect-ratio: 1;
+      display: flex; align-items: flex-end;
+    }
+
+    .cs-baf-img img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .cs-baf-img-label {
+      position: relative; z-index: 1;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; padding: 10px 12px;
+    }
+
+    /* Row of 3 smaller tiles */
+    .cs-baf-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .cs-baf-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c9a227;
+    }
+
+    .cs-baf-arrow svg {
+      width: 20px; height: 20px;
+    }
+
+    /* ── Design principles — 4 col ── */
+    .cs-principles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 64px;
+    }
+
+    .cs-principle {
+      padding: 0 36px 0 0;
+      border-right: 1px solid #dedad3;
+    }
+    .cs-principle:last-child  { border-right: none; padding-right: 0; padding-left: 36px; }
+    .cs-principle:nth-child(2) { padding-left: 36px; }
+    .cs-principle:nth-child(3) { padding-left: 36px; }
+
+    .cs-principle-title {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #0d0d0d; margin-bottom: 12px;
+    }
+
+    .cs-principle-body {
+      font-size: 13px; font-weight: 300;
+      color: #777; line-height: 1.7;
+    }
+
+    /* ── Mini brand guide grid ── */
+    .cs-brand-guide {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      margin-top: 48px;
+    }
+
+    .cs-bg-item {
+      background: #e4dfd8; border: 1px solid #dedad3;
+      position: relative; overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+
+    .cs-bg-item img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .cs-bg-label {
+      position: relative; z-index: 1;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; padding: 10px 12px;
+    }
+
+    .cs-bg-logo     { grid-column: 1 / 5;  aspect-ratio: 4/3; }
+    .cs-bg-colors   { grid-column: 5 / 8;  aspect-ratio: 4/3; }
+    .cs-bg-type     { grid-column: 8 / 13; aspect-ratio: 4/3; }
+    .cs-bg-elements { grid-column: 1 / 13; aspect-ratio: 21/6; }
+
+    /* ── Social media grid — 3x3 ── */
+    .cs-social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 48px;
+    }
+
+    .cs-social-item {
+      background: #e4dfd8; border: 1px solid #dedad3;
+      aspect-ratio: 1;
+      position: relative; overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+
+    .cs-social-item img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .cs-social-label {
+      position: relative; z-index: 1;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; padding: 8px 10px;
+    }
+
+    /* ── Countdown strip ── */
+    .cs-countdown-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-top: 24px;
+    }
+
+    .cs-countdown-item {
+      background: #e4dfd8; border: 1px solid #dedad3;
+      aspect-ratio: 1;
+      position: relative; overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+
+    .cs-countdown-item img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .cs-countdown-label {
+      position: relative; z-index: 1;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; padding: 8px 10px;
+    }
+
+    /* ── Program booklet ── */
+    .cs-booklet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 48px;
+    }
+
+    .cs-booklet-item {
+      background: #e4dfd8; border: 1px solid #dedad3;
+      position: relative; overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+
+    .cs-booklet-item img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .cs-booklet-label {
+      position: relative; z-index: 1;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; padding: 10px 12px;
+    }
+
+    .cs-booklet-cover  { aspect-ratio: 3/4; }
+    .cs-booklet-spread { aspect-ratio: 3/4; }
+
+    /* ── Event experience grid ── */
+    .cs-event-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      margin-top: 48px;
+    }
+
+    .cs-ev-item {
+      background: #e4dfd8; border: 1px solid #dedad3;
+      position: relative; overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+
+    .cs-ev-item img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .cs-ev-label {
+      position: relative; z-index: 1;
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #aaa; padding: 10px 12px;
+    }
+
+    .cs-ev-steprepeat { grid-column: 1 / 6;  aspect-ratio: 4/3; }
+    .cs-ev-slide      { grid-column: 6 / 13; aspect-ratio: 16/9; }
+    .cs-ev-plaque     { grid-column: 1 / 4;  aspect-ratio: 1; }
+    .cs-ev-signage    { grid-column: 4 / 8;  aspect-ratio: 1; }
+    .cs-ev-webbanner  { grid-column: 8 / 13; aspect-ratio: 1; }
+
+    /* ── Scope deliverables list ── */
+    .cs-scope-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 32px;
+      border-top: 1px solid #dedad3;
+    }
+
+    .cs-scope-item {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid #dedad3;
+      font-size: 13px; font-weight: 300; color: #555;
+    }
+
+    .cs-scope-item:nth-child(odd)  { padding-right: 32px; border-right: 1px solid #dedad3; }
+    .cs-scope-item:nth-child(even) { padding-left: 32px; }
+
+    .cs-scope-dot {
+      width: 4px; height: 4px;
+      background: #c9a227;
+      border-radius: 50%; flex-shrink: 0;
+      position: relative; top: -1px;
+    }
+
+    /* ── Stats cards ── */
+    .cs-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 56px;
+    }
+
+    .cs-stat {
+      padding: 0 36px 0 0;
+      border-right: 1px solid #dedad3;
+    }
+    .cs-stat:last-child  { border-right: none; padding-right: 0; padding-left: 36px; }
+    .cs-stat:nth-child(2) { padding-left: 36px; }
+    .cs-stat:nth-child(3) { padding-left: 36px; }
+
+    .cs-stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 4vw, 56px);
+      letter-spacing: .5px; line-height: 1;
+      color: #0d0d0d; margin-bottom: 8px;
+    }
+
+    .cs-stat-label {
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #0d0d0d; margin-bottom: 8px;
+    }
+
+    .cs-stat-body {
+      font-size: 12px; font-weight: 300;
+      color: #777; line-height: 1.6;
+    }
+
+    /* ── Final image ── */
+    .cs-final-hero-img {
+      background: #e4dfd8; border: 1px solid #dedad3;
+      aspect-ratio: 16/7;
+      position: relative; overflow: hidden;
+      margin-top: 56px;
+    }
+
+    .cs-final-hero-img img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .cs-principles { grid-template-columns: repeat(2, 1fr); gap: 0; }
+      .cs-principle { border-right: none; border-bottom: 1px solid #dedad3; padding: 0 0 32px; }
+      .cs-principle:nth-child(odd)  { padding-right: 0; border-right: 1px solid #dedad3; padding-right: 24px; }
+      .cs-principle:nth-child(even) { padding-left: 24px; }
+      .cs-principle:last-child, .cs-principle:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+      .cs-before-after-fanhs { grid-template-columns: 1fr; gap: 32px; }
+      .cs-baf-arrow { transform: rotate(90deg); }
+      .cs-brand-guide { grid-template-columns: repeat(2,1fr); }
+      .cs-bg-logo     { grid-column: 1 / 2; }
+      .cs-bg-colors   { grid-column: 2 / 3; }
+      .cs-bg-type     { grid-column: 1 / 3; }
+      .cs-bg-elements { grid-column: 1 / 3; aspect-ratio: 16/6; }
+      .cs-stats { grid-template-columns: repeat(2,1fr); gap: 0; }
+      .cs-stat { border-right: none; border-bottom: 1px solid #dedad3; padding: 0 0 32px; }
+      .cs-stat:nth-child(odd)  { border-right: 1px solid #dedad3; padding-right: 24px; }
+      .cs-stat:nth-child(even) { padding-left: 24px; }
+      .cs-stat:nth-child(3), .cs-stat:nth-child(4) { padding-top: 32px; }
+      .cs-stat:last-child, .cs-stat:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+      .cs-countdown-strip { grid-template-columns: repeat(3,1fr); }
+      .cs-event-grid { grid-template-columns: repeat(2,1fr); }
+      .cs-ev-steprepeat { grid-column: 1 / 2; aspect-ratio: 4/3; }
+      .cs-ev-slide      { grid-column: 2 / 3; aspect-ratio: 4/3; }
+      .cs-ev-plaque     { grid-column: 1 / 2; aspect-ratio: 1; }
+      .cs-ev-signage    { grid-column: 2 / 3; aspect-ratio: 1; }
+      .cs-ev-webbanner  { grid-column: 1 / 3; aspect-ratio: 16/9; }
+      .cs-scope-list { grid-template-columns: 1fr; }
+      .cs-scope-item:nth-child(odd)  { border-right: none; padding-right: 0; }
+      .cs-scope-item:nth-child(even) { padding-left: 0; }
+    }
+
+    @media (max-width: 768px) {
+      .cs-hero-content { padding: 0 24px clamp(40px,5vw,60px); }
+      .cs-section { padding: 72px 24px; }
+      .cs-social-grid { grid-template-columns: repeat(2,1fr); }
+      .cs-countdown-strip { grid-template-columns: repeat(2,1fr); }
+      .cs-booklet-grid { grid-template-columns: 1fr; }
+      .cs-nav-footer { padding: 40px 24px 64px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="cursor"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <div class="nav-logo-icon">
+        <img src="images/logo-mrg.png" alt="MRG" />
+      </div>
+      <span class="nav-logo-text">Michael Rojo Gomez</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html"   data-page="index.html">Home</a></li>
+      <li><a href="work.html"    data-page="work.html">Work</a></li>
+      <li><a href="contact.html" data-page="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="cs-hero">
+    <!-- Replace with your asset collage hero image -->
+    <img
+      class="cs-hero-img"
+      src="images/cs-fanhs-hero.jpg"
+      alt="FANHS Gala brand identity collage"
+      onload="this.classList.add('loaded')"
+    />
+    <div class="cs-hero-gradient"></div>
+    <div class="cs-hero-content">
+      <p class="cs-hero-eyebrow">Brand Identity &middot; Campaign Design &middot; Editorial Design</p>
+      <h1 class="cs-hero-title">FANHS Gala</h1>
+      <p class="cs-hero-sub">Transforming an annual community event from inconsistent materials into a cohesive brand experience — 30+ assets across identity, campaign, editorial, and event collateral.</p>
+    </div>
+  </section>
+
+  <!-- ── OVERVIEW + SNAPSHOT ── -->
+  <section class="cs-section" style="border-top: none;">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Overview</p>
+        <h2 class="cs-heading">A visual identity system for an <em>annual tradition.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">The Filipino American National Historical Society Gala is an annual event celebrating community leaders, sponsors, and Filipino heritage. As volunteer creative lead, I was responsible for building a complete visual system from the ground up — one that could scale across every touchpoint of the event.</p>
+      </div>
+    </div>
+
+    <div class="cs-snapshot">
+      <div class="cs-snap-item reveal">
+        <p class="cs-snap-label">Role</p>
+        <p class="cs-snap-value">Volunteer Creative<br>Lead &amp; Designer</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="60">
+        <p class="cs-snap-label">Deliverables</p>
+        <p class="cs-snap-value">30+ Assets</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="120">
+        <p class="cs-snap-label">Focus</p>
+        <p class="cs-snap-value">Branding<br>Campaign Design<br>Editorial Design</p>
+      </div>
+      <div class="cs-snap-item reveal" data-delay="180">
+        <p class="cs-snap-label">Audience</p>
+        <p class="cs-snap-value">Community<br>Sponsors<br>Vendors</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THE PROBLEM ── -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">The Problem</p>
+        <h2 class="cs-heading">An annual tradition without a <em>consistent identity.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">Previous FANHS Gala materials varied significantly year to year. While the organization had an established parent brand, the annual gala lacked a dedicated visual identity. Social media graphics, printed programs, banners, and promotional materials often felt disconnected — resulting in an experience that lacked consistency and visual impact.</p>
+        <p class="cs-body">The goal was to create a visual system that elevated the gala into a recognizable annual event while celebrating Filipino culture in a modern, sophisticated way.</p>
+      </div>
+    </div>
+
+    <!-- Before / After — two columns of social graphic tiles with arrow between -->
+    <div class="cs-before-after-fanhs reveal" data-delay="80">
+      <div class="cs-baf-col">
+        <p class="cs-baf-tag">Before</p>
+        <div class="cs-baf-row">
+          <div class="cs-baf-img">
+            <img src="images/cs-fanhs-before-1.jpg" alt="Old FANHS graphic 1" />
+            <span class="cs-baf-img-label">Previous</span>
+          </div>
+          <div class="cs-baf-img">
+            <img src="images/cs-fanhs-before-2.jpg" alt="Old FANHS graphic 2" />
+            <span class="cs-baf-img-label">Previous</span>
+          </div>
+          <div class="cs-baf-img">
+            <img src="images/cs-fanhs-before-3.jpg" alt="Old FANHS graphic 3" />
+            <span class="cs-baf-img-label">Previous</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-baf-arrow">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 10h12M11 5l5 5-5 5"/>
+        </svg>
+      </div>
+
+      <div class="cs-baf-col">
+        <p class="cs-baf-tag">After</p>
+        <div class="cs-baf-row">
+          <div class="cs-baf-img">
+            <img src="images/cs-fanhs-after-1.jpg" alt="New FANHS graphic 1" />
+            <span class="cs-baf-img-label">New</span>
+          </div>
+          <div class="cs-baf-img">
+            <img src="images/cs-fanhs-after-2.jpg" alt="New FANHS graphic 2" />
+            <span class="cs-baf-img-label">New</span>
+          </div>
+          <div class="cs-baf-img">
+            <img src="images/cs-fanhs-after-3.jpg" alt="New FANHS graphic 3" />
+            <span class="cs-baf-img-label">New</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DESIGN STRATEGY ── -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Design Strategy</p>
+        <h2 class="cs-heading">A visual language built to <em>scale.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">Rather than designing individual graphics, I developed a visual language that could stretch across every touchpoint — from a social post to a step-and-repeat banner — while feeling like it came from the same hand.</p>
+      </div>
+    </div>
+
+    <div class="cs-principles">
+      <div class="cs-principle reveal">
+        <p class="cs-pillar-num">01</p>
+        <p class="cs-principle-title">Elevate the Experience</p>
+        <p class="cs-principle-body">Premium and elegant — worthy of recognizing community leaders and honoring the occasion.</p>
+      </div>
+      <div class="cs-principle reveal" data-delay="80">
+        <p class="cs-pillar-num">02</p>
+        <p class="cs-principle-title">Rooted in Heritage</p>
+        <p class="cs-principle-body">Subtle Filipino-inspired details — palm frond motifs, warm gold tones — without relying on clichés.</p>
+      </div>
+      <div class="cs-principle reveal" data-delay="160">
+        <p class="cs-pillar-num">03</p>
+        <p class="cs-principle-title">Flexible Across Mediums</p>
+        <p class="cs-principle-body">Designed to work across social, print, presentations, and environmental graphics without breaking down.</p>
+      </div>
+      <div class="cs-principle reveal" data-delay="240">
+        <p class="cs-pillar-num">04</p>
+        <p class="cs-principle-title">Consistent Everywhere</p>
+        <p class="cs-principle-body">Every asset — from a sponsor card to an event banner — should feel like it belongs to the same family.</p>
+      </div>
+    </div>
+
+    <!-- Mini brand guide -->
+    <div class="cs-brand-guide reveal" data-delay="80" style="margin-top: 72px;">
+      <div class="cs-bg-item cs-bg-logo">
+        <img src="images/cs-fanhs-brand-logo.jpg" alt="FANHS Gala logo" />
+        <span class="cs-bg-label">Event Mark</span>
+      </div>
+      <div class="cs-bg-item cs-bg-colors">
+        <img src="images/cs-fanhs-brand-colors.jpg" alt="Color palette" />
+        <span class="cs-bg-label">Color Palette</span>
+      </div>
+      <div class="cs-bg-item cs-bg-type">
+        <img src="images/cs-fanhs-brand-type.jpg" alt="Typography" />
+        <span class="cs-bg-label">Typography</span>
+      </div>
+      <div class="cs-bg-item cs-bg-elements">
+        <img src="images/cs-fanhs-brand-elements.jpg" alt="Palm frond graphic elements" />
+        <span class="cs-bg-label">Graphic Elements</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CAMPAIGN & EDITORIAL ── -->
+  <section class="cs-section">
+    <p class="section-label reveal">Campaign &amp; Editorial</p>
+    <h2 class="cs-heading reveal" style="max-width: 24ch;">The identity system, <em>in action.</em></h2>
+
+    <!-- Social Campaign -->
+    <div style="margin-top: 56px;">
+      <p class="cs-process-step-label reveal" style="margin-bottom: 16px;">Social Media Campaign</p>
+      <p class="cs-body reveal" data-delay="60">15 graphics designed to promote the gala, highlight sponsors, recognize awardees, and build anticipation leading up to the event.</p>
+
+      <div class="cs-social-grid reveal" data-delay="80">
+        <div class="cs-social-item">
+          <img src="images/cs-fanhs-social-1.jpg" alt="Event announcement graphic" />
+          <span class="cs-social-label">Announcement</span>
+        </div>
+        <div class="cs-social-item">
+          <img src="images/cs-fanhs-social-2.jpg" alt="Sponsor highlight graphic" />
+          <span class="cs-social-label">Sponsor</span>
+        </div>
+        <div class="cs-social-item">
+          <img src="images/cs-fanhs-social-3.jpg" alt="Ticket promotion graphic" />
+          <span class="cs-social-label">Tickets</span>
+        </div>
+        <div class="cs-social-item">
+          <img src="images/cs-fanhs-social-4.jpg" alt="Award spotlight graphic" />
+          <span class="cs-social-label">Award Spotlight</span>
+        </div>
+        <div class="cs-social-item">
+          <img src="images/cs-fanhs-social-5.jpg" alt="Awardee recognition graphic" />
+          <span class="cs-social-label">Awardee</span>
+        </div>
+        <div class="cs-social-item">
+          <img src="images/cs-fanhs-social-6.jpg" alt="Event promotion graphic" />
+          <span class="cs-social-label">Promotion</span>
+        </div>
+        <div class="cs-social-item">
+          <img src="images/cs-fanhs-social-7.jpg" alt="Community graphic" />
+          <span class="cs-social-label">Community</span>
+        </div>
+        <div class="cs-social-item">
+          <img src="images/cs-fanhs-social-8.jpg" alt="Sponsor recognition graphic" />
+          <span class="cs-social-label">Sponsor</span>
+        </div>
+        <div class="cs-social-item">
+          <img src="images/cs-fanhs-social-9.jpg" alt="Countdown graphic" />
+          <span class="cs-social-label">Countdown</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Countdown Campaign -->
+    <div style="margin-top: 56px;">
+      <p class="cs-process-step-label reveal" style="margin-bottom: 16px;">Countdown Campaign</p>
+      <p class="cs-body reveal" data-delay="60">A dedicated countdown series created urgency and excitement in the days leading up to the event.</p>
+      <div class="cs-countdown-strip reveal" data-delay="80">
+        <div class="cs-countdown-item">
+          <img src="images/cs-fanhs-countdown-1.jpg" alt="Countdown graphic 1" />
+          <span class="cs-countdown-label">Day 5</span>
+        </div>
+        <div class="cs-countdown-item">
+          <img src="images/cs-fanhs-countdown-2.jpg" alt="Countdown graphic 2" />
+          <span class="cs-countdown-label">Day 4</span>
+        </div>
+        <div class="cs-countdown-item">
+          <img src="images/cs-fanhs-countdown-3.jpg" alt="Countdown graphic 3" />
+          <span class="cs-countdown-label">Day 3</span>
+        </div>
+        <div class="cs-countdown-item">
+          <img src="images/cs-fanhs-countdown-4.jpg" alt="Countdown graphic 4" />
+          <span class="cs-countdown-label">Day 2</span>
+        </div>
+        <div class="cs-countdown-item">
+          <img src="images/cs-fanhs-countdown-5.jpg" alt="Countdown graphic 5" />
+          <span class="cs-countdown-label">Day 1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Program Booklet -->
+    <div style="margin-top: 72px;">
+      <p class="cs-process-step-label reveal" style="margin-bottom: 16px;">Event Program Booklet</p>
+      <div class="cs-two-col reveal" data-delay="60">
+        <p class="cs-body">An 8-page keepsake designed to guide attendees through the event while reinforcing the visual identity. Despite budget limitations, careful use of typography, imagery, and hierarchy made the booklet feel polished and premium.</p>
+        <p class="cs-body">Editorial design is where identity systems get stress-tested — and this booklet held up across every spread.</p>
+      </div>
+      <div class="cs-booklet-grid reveal" data-delay="80">
+        <div class="cs-booklet-item cs-booklet-cover">
+          <img src="images/cs-fanhs-booklet-cover.jpg" alt="Program booklet cover" />
+          <span class="cs-booklet-label">Cover</span>
+        </div>
+        <div class="cs-booklet-item cs-booklet-spread">
+          <img src="images/cs-fanhs-booklet-spread-1.jpg" alt="Program booklet spread 1" />
+          <span class="cs-booklet-label">Spread 01</span>
+        </div>
+        <div class="cs-booklet-item cs-booklet-spread">
+          <img src="images/cs-fanhs-booklet-spread-2.jpg" alt="Program booklet spread 2" />
+          <span class="cs-booklet-label">Spread 02</span>
+        </div>
+        <div class="cs-booklet-item cs-booklet-spread">
+          <img src="images/cs-fanhs-booklet-spread-3.jpg" alt="Program booklet spread 3" />
+          <span class="cs-booklet-label">Spread 03</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EVENT EXPERIENCE ── -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Event Experience</p>
+        <h2 class="cs-heading">Extending the brand <em>beyond print.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">The identity system was applied throughout the event itself — from the step-and-repeat guests posed in front of, to the presentation slides running on screen during the program, to the award plaques given to honorees.</p>
+      </div>
+    </div>
+
+    <div class="cs-event-grid reveal" data-delay="80">
+      <div class="cs-ev-item cs-ev-steprepeat">
+        <img src="images/cs-fanhs-ev-steprepeat.jpg" alt="Step and repeat banner" />
+        <span class="cs-ev-label">Step &amp; Repeat</span>
+      </div>
+      <div class="cs-ev-item cs-ev-slide">
+        <img src="images/cs-fanhs-ev-slide.jpg" alt="Presentation slide" />
+        <span class="cs-ev-label">Presentation</span>
+      </div>
+      <div class="cs-ev-item cs-ev-plaque">
+        <img src="images/cs-fanhs-ev-plaque.jpg" alt="Award plaque design" />
+        <span class="cs-ev-label">Award Plaque</span>
+      </div>
+      <div class="cs-ev-item cs-ev-signage">
+        <img src="images/cs-fanhs-ev-signage.jpg" alt="Event signage" />
+        <span class="cs-ev-label">Signage</span>
+      </div>
+      <div class="cs-ev-item cs-ev-webbanner">
+        <img src="images/cs-fanhs-ev-webbanner.jpg" alt="Web banner" />
+        <span class="cs-ev-label">Web Banner</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SCOPE + RESULTS ── -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Scope &amp; Results</p>
+        <h2 class="cs-heading">More than a single <em>graphic.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">The final system transformed the gala from a collection of disconnected materials into a cohesive brand experience — and established a reusable foundation for future years.</p>
+      </div>
+    </div>
+
+    <!-- Deliverables list -->
+    <div class="cs-scope-list reveal" data-delay="60">
+      <div class="cs-scope-item"><span class="cs-scope-dot"></span>Event Identity &amp; Style Guide</div>
+      <div class="cs-scope-item"><span class="cs-scope-dot"></span>15 Social Media Assets</div>
+      <div class="cs-scope-item"><span class="cs-scope-dot"></span>Countdown Campaign</div>
+      <div class="cs-scope-item"><span class="cs-scope-dot"></span>Sponsor Graphics</div>
+      <div class="cs-scope-item"><span class="cs-scope-dot"></span>Web Banners</div>
+      <div class="cs-scope-item"><span class="cs-scope-dot"></span>Invitation Graphics</div>
+      <div class="cs-scope-item"><span class="cs-scope-dot"></span>Vendor Recruitment Materials</div>
+      <div class="cs-scope-item"><span class="cs-scope-dot"></span>Sponsor Recruitment Materials</div>
+      <div class="cs-scope-item"><span class="cs-scope-dot"></span>8-Page Program Booklet</div>
+      <div class="cs-scope-item"><span class="cs-scope-dot"></span>Presentation Graphics</div>
+      <div class="cs-scope-item"><span class="cs-scope-dot"></span>Step-and-Repeat Design</div>
+      <div class="cs-scope-item"><span class="cs-scope-dot"></span>Award Plaque Design</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="cs-stats">
+      <div class="cs-stat reveal">
+        <p class="cs-stat-num">30+</p>
+        <p class="cs-stat-label">Assets Created</p>
+        <p class="cs-stat-body">Supporting marketing, sponsorship, recognition, and event communications.</p>
+      </div>
+      <div class="cs-stat reveal" data-delay="80">
+        <p class="cs-stat-num">100%</p>
+        <p class="cs-stat-label">Sold Out</p>
+        <p class="cs-stat-body">Hundreds of community members, sponsors, and guests attended the event.</p>
+      </div>
+      <div class="cs-stat reveal" data-delay="160">
+        <p class="cs-stat-num">1000s</p>
+        <p class="cs-stat-label">Social Engagements</p>
+        <p class="cs-stat-body">Strong community interaction across promotional campaigns.</p>
+      </div>
+      <div class="cs-stat reveal" data-delay="240">
+        <p class="cs-stat-num">∞</p>
+        <p class="cs-stat-label">Reusable System</p>
+        <p class="cs-stat-body">Templates and standards established for future gala communications.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── REFLECTION ── -->
+  <section class="cs-section">
+    <div class="cs-two-col">
+      <div class="reveal">
+        <p class="section-label">Reflection</p>
+        <h2 class="cs-heading">Building systems, <em>not just graphics.</em></h2>
+      </div>
+      <div class="reveal" data-delay="100">
+        <p class="cs-body">This project reinforced something I think about on every engagement: the difference between designing individual assets and designing a system. When the system is right, every new asset almost designs itself — the decisions are already made.</p>
+        <p class="cs-body">By creating a flexible visual language first, I was able to maintain consistency across social media, editorial design, presentation graphics, environmental applications, and recognition materials — all from a single cohesive foundation.</p>
+      </div>
+    </div>
+
+    <!-- Final image — strongest collage or booklet mockup -->
+    <div class="cs-final-hero-img reveal" data-delay="80">
+      <img src="images/cs-fanhs-final.jpg" alt="FANHS Gala full design system" />
+    </div>
+  </section>
+
+  <!-- FOOTER NAV -->
+  <div class="cs-nav-footer">
+    <a class="cs-back" href="work.html">
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M8 1L3 6l5 5"/>
+      </svg>
+      All Work
+    </a>
+    <div class="cs-next">
+      <p class="cs-next-label">Next Project</p>
+      <a class="cs-next-link" href="kissycakes.html">Kissy Cakes &nbsp;→</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Michael Rojo Gomez</p>
+    <img src="images/logo-mrg.png" alt="MRG" style="height:32px;width:32px;border-radius:50%;opacity:.35;object-fit:cover;" />
+    <a href="mailto:mikeegomez2@gmail.com">Get in touch</a>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      var h = document.querySelector('.cs-hero-content');
+      if (h) h.classList.add('visible');
+    });
+  </script>
+</body>
+</html>
